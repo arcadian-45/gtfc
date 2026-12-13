@@ -216,8 +216,9 @@
   #rules summary::-webkit-details-marker { display: none; }
   #rules summary::after { content: "+"; color: var(--text-3); font-weight: 400; }
   #rules details[open] summary::after { content: "−"; }
-  #rules ol { margin: 0 0 14px; padding-left: 20px; font-size: 14px; color: var(--text-2); }
-  #rules li { margin-bottom: 6px; }
+  #rules ol { margin: 0 0 14px; padding-left: 0; list-style: none; font-size: 14px; line-height: 1.6; color: var(--text-2); }
+  #rules li { margin-bottom: 12px; white-space: pre-line; }
+  #rules li b { color: var(--text); font-weight: 700; }
 
   /* 카톡 공유용 한 장 (?view=card) */
   body.card-mode { background: var(--bg); }
@@ -636,7 +637,7 @@ const VIEW = '<?= view ?>';
     const secs = [];
     (DATA.rules || []).forEach(r => { const k = r.sec || '기타'; let s = secs.find(x => x.k === k); if (!s) secs.push(s = { k, items: [] }); s.items.push(r.text); });
     $('rules').innerHTML = secs.length
-      ? secs.map((s, i) => `<details${i === 0 ? ' open' : ''}><summary>${esc(s.k)}</summary><ol>${s.items.map(t => `<li>${esc(t)}</li>`).join('')}</ol></details>`).join('')
+      ? secs.map((s, i) => `<details${i === 0 ? ' open' : ''}><summary>${esc(s.k)}</summary><ol>${s.items.map(t => `<li>${esc(t).replace(/^(제\d+조\([^)]*\))/, '<b>$1</b>')}</li>`).join('')}</ol></details>`).join('')
       : `<div class="empty">회칙이 아직 등록되지 않았습니다.</div>`;
   }
 
