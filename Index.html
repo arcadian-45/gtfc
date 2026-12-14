@@ -287,6 +287,7 @@
   footer { text-align: center; font-size: 12px; color: var(--text-3); padding: 0 0 30px; }
 
   @media (max-width: 380px) { .tabs button { font-size: 13px; padding: 9px 4px; } }
+  .bank.bank-top { margin: 0 0 12px; }
   @media (max-width: 350px) { .bank-ico { display: none; } }
   @media (max-width: 420px) {
     .eyebrow { letter-spacing: .08em; font-size: 10px; }
@@ -366,6 +367,7 @@
   </section>
 
   <section class="panel" id="p-members" hidden>
+    <div class="bank bank-top" id="bank-members" hidden></div>
     <div class="card"><h2>운영진</h2><p class="sub" id="staff-sub"></p><div class="staff" id="staff"></div></div>
     <div class="card"><h2>회원 명부</h2><p class="sub" id="roster-sub"></p><div class="due-sum" id="due-sum" hidden></div><div class="roster" id="roster"></div></div>
   </section>
@@ -761,15 +763,17 @@ const VIEW = '<?= view ?>';
     if (acct) {
       const num = (acct.match(/[\d-]{6,}/) || [acct])[0];
       const bankName = acct.replace(num, '').trim();
-      $('bank').hidden = false;
-      $('bank').innerHTML = `<div class="bank-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 4l9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg></div>
+      document.querySelectorAll('.bank').forEach(el => {
+        el.hidden = false;
+        el.innerHTML = `<div class="bank-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 4l9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg></div>
         <div class="bank-info"><span>회비 계좌 · ${esc(bankName)}${cfg['예금주'] ? ' · 예금주 ' + esc(cfg['예금주']) : ''}</span><b>${esc(num)}</b></div>
-        <button type="button" class="copy" id="copy-acct">복사</button>`;
-      $('copy-acct').addEventListener('click', e => {
-        const btn = e.currentTarget, text = `${bankName} ${num}`.trim();
-        const ok = () => { btn.textContent = '복사됨'; btn.classList.add('done'); setTimeout(() => { btn.textContent = '복사'; btn.classList.remove('done'); }, 1500); };
-        const fallback = () => { const t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); ok(); } catch (err) {} t.remove(); };
-        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, fallback); else fallback();
+        <button type="button" class="copy">복사</button>`;
+        el.querySelector('.copy').addEventListener('click', e => {
+          const btn = e.currentTarget, text = `${bankName} ${num}`.trim();
+          const ok = () => { btn.textContent = '복사됨'; btn.classList.add('done'); setTimeout(() => { btn.textContent = '복사'; btn.classList.remove('done'); }, 1500); };
+          const fallback = () => { const t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); ok(); } catch (err) {} t.remove(); };
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, fallback); else fallback();
+        });
       });
     }
     $('rules-title').textContent = cfg['회칙 제목'] || '회칙';
