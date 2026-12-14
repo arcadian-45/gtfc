@@ -4,7 +4,7 @@
   python3 render_card.py <시트값 폴더> <출력.png> [--dark]
 
 <시트값 폴더>에는 구글 시트 각 탭을 get_values 로 읽은 결과(2차원 배열 JSON)를
-경기.json / 기록.json / 회원.json / 설정.json (회칙.json 선택) 으로 저장해 둔다.
+경기.json / 기록.json / 회원.json / 설정.json (회칙.json·회비.json 선택) 으로 저장해 둔다.
 웹앱 Code.gs 의 loadData_() 와 같은 규칙으로 데이터를 만들고, Index.html 을 ?view=card 화면으로 그린다.
 필요: playwright(python), google-chrome, Pretendard 글꼴(~/.fonts, 없으면 npm 에서 받음).
 """
@@ -68,11 +68,13 @@ def build(folder):
                 'goal': num(r.get('골')), 'assist': num(r.get('어시')), 'note': r.get('비고', '')}
                for r in table(folder, '기록')]
     rules = [{'sec': r.get('구분', ''), 'text': r.get('내용', '')} for r in table(folder, '회칙') if r.get('내용')]
+    dues = [{'year': r.get('연도', ''), 'name': r.get('이름', ''), 'type': r.get('구분', ''), 'paid': r.get('납부', '')}
+            for r in table(folder, '회비') if r.get('이름')]
     now = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)
     return {'config': cfg, 'members': members,
             'matches': [m for m in matches if m['date']],
             'records': [r for r in records if r['date'] and r['name']],
-            'rules': rules, 'updated': now.strftime('%Y-%m-%d %H:%M')}
+            'rules': rules, 'dues': dues, 'updated': now.strftime('%Y-%m-%d %H:%M')}
 
 
 def main():
