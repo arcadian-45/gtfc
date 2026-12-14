@@ -20,12 +20,12 @@
     --accent: #257de0;
     --accent-soft: #e8f2fd;
     --me: #257de0;
-    --leader: #f47230;
     --bar: #d5dce5;
     --win: #257de0;
     --lose: #ec4647;
     --draw: #8b95a1;
-    --hero: linear-gradient(135deg, #e9f3ff 0%, #f1fbf6 100%);
+    --hero: #f6f7f9;
+    --ink: #191f28; --ink-fg: #ffffff;
     --shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 4px 16px rgba(16, 24, 40, .04);
     --tip-bg: #191f28; --tip-fg: #ffffff;
   }
@@ -43,12 +43,12 @@
       --accent: #338ced;
       --accent-soft: rgba(51, 140, 237, .16);
       --me: #338ced;
-      --leader: #e76624;
       --bar: #3a414c;
       --win: #338ced;
       --lose: #eb6263;
       --draw: #7d8794;
-      --hero: linear-gradient(135deg, #16243a 0%, #15261f 100%);
+      --hero: #22262c;
+      --ink: #eef0f3; --ink-fg: #101215;
       --shadow: none;
       --tip-bg: #eef0f3; --tip-fg: #101215;
     }
@@ -64,18 +64,27 @@
   button, select { font: inherit; color: inherit; }
 
   /* 헤더 */
-  .head { padding-top: 22px; }
+  .head { padding-top: 24px; }
   .brand { display: flex; align-items: center; gap: 12px; }
-  .crest { width: 42px; height: 42px; border-radius: 14px; background: linear-gradient(135deg, #257de0, #00b894); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 15px; flex: none; }
+  /* 단색 모노그램: 라이트=검정 바탕, 다크=흰 바탕 */
+  .crest { width: 40px; height: 40px; border-radius: 12px; background: var(--ink); color: var(--ink-fg); display: grid; place-items: center; font-weight: 800; font-size: 14px; letter-spacing: -0.04em; flex: none; }
   .brand > div { min-width: 0; }
-  .brand h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.03em; }
-  .brand p { margin: 0; font-size: 12px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .period { margin-left: auto; flex: none; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 7px 12px; font-size: 13px; font-weight: 600; box-shadow: var(--shadow); }
-  .hero { background: var(--hero); border-radius: 22px; padding: 18px 8px; margin: 18px 0 12px; display: grid; grid-template-columns: repeat(4, 1fr); }
-  .hero div { text-align: center; position: relative; }
-  .hero div + div::before { content: ""; position: absolute; left: 0; top: 20%; height: 60%; border-left: 1px solid var(--line); }
-  .hero b { display: block; font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
-  .hero span { font-size: 12px; color: var(--text-2); }
+  .brand h1 { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.25; }
+  .brand p { margin: 2px 0 0; font-size: 12px; color: var(--text-3); line-height: 1.4; word-break: keep-all; }
+  .period { margin-left: auto; flex: none; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 7px 12px; font-size: 13px; font-weight: 600; }
+  .hero { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; margin: 18px 0 12px; overflow: hidden; }
+  .hero-stats { display: grid; grid-template-columns: .8fr 1.5fr 1fr .9fr; padding: 16px 4px 15px; }
+  .hero-stats div { padding: 0 12px; position: relative; min-width: 0; }
+  .hero-stats div + div::before { content: ""; position: absolute; left: 0; top: 4px; bottom: 4px; border-left: 1px solid var(--line); }
+  .hero-stats span { display: block; font-size: 11px; color: var(--text-3); font-weight: 500; margin-bottom: 3px; }
+  .hero-stats b { display: block; font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; white-space: nowrap; line-height: 1.25; }
+  .hero-stats small { font-size: 12px; font-weight: 500; color: var(--text-2); margin: 0 4px 0 1px; }
+  .hero-stats small:last-child { margin-right: 0; }
+  .hero-next { display: flex; align-items: center; gap: 10px; border-top: 1px solid var(--line); padding: 11px 16px; font-size: 13px; color: var(--text-2); }
+  .hero-next em { font-style: normal; font-size: 11px; font-weight: 600; color: var(--text-3); flex: none; }
+  .hero-next b { color: var(--text); font-weight: 600; flex: none; }
+  .hero-next .at { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .dday { margin-left: auto; flex: none; font-size: 11px; font-weight: 700; color: var(--text); background: var(--surface-2); border-radius: 999px; padding: 3px 9px; font-variant-numeric: tabular-nums; }
   .notice { background: var(--accent-soft); color: var(--text); font-size: 13px; padding: 10px 14px; border-radius: 14px; margin-bottom: 12px; }
   .tabs-bar { position: sticky; top: 0; z-index: 20; background: var(--bg); padding: 8px 0; }
   .tabs { display: flex; gap: 4px; background: var(--surface-2); border-radius: 14px; padding: 4px; }
@@ -95,9 +104,9 @@
   .me-rank { display: flex; align-items: baseline; gap: 8px; }
   .me-rank b { font-size: 48px; font-weight: 800; color: var(--accent); line-height: 1.05; font-variant-numeric: tabular-nums; letter-spacing: -0.04em; }
   .me-rank span { color: var(--text-2); font-size: 15px; }
-  .me-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; }
+  .me-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
   .me-stats div { background: var(--surface-2); border-radius: 14px; padding: 12px 6px; text-align: center; }
-  .me-stats b { display: block; font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .me-stats b { display: block; font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
   .me-stats span { font-size: 12px; color: var(--text-2); }
   .me-msg { margin: 14px 0 0; font-size: 14px; color: var(--text-2); }
   .me-msg strong { color: var(--accent); }
@@ -116,14 +125,6 @@
   .bar-val { font-size: 13px; color: var(--text-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .bar-row.me .bar-val { color: var(--text); font-weight: 700; }
 
-  /* 누적 추이 */
-  .legend { display: flex; gap: 14px; font-size: 12px; color: var(--text-2); margin-bottom: 6px; flex-wrap: wrap; }
-  .legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 5px; }
-  .legend i.avg { background: repeating-linear-gradient(90deg, var(--text-3) 0 4px, transparent 4px 7px); }
-  #trend { position: relative; }
-  #trend svg { display: block; width: 100%; overflow: visible; }
-  #trend text { font-family: inherit; }
-
   /* 툴팁 */
   #tip { position: fixed; pointer-events: none; background: var(--tip-bg); color: var(--tip-fg); font-size: 12px; padding: 8px 10px; border-radius: 10px; opacity: 0; transition: opacity .1s; z-index: 50; white-space: nowrap; line-height: 1.5; }
   #tip.on { opacity: 1; }
@@ -139,8 +140,21 @@
   .rank-list .n { flex: 1; }
   .rank-list .v { font-weight: 700; font-variant-numeric: tabular-nums; }
   .rank-list li.mine .n { color: var(--accent); font-weight: 700; }
+  .bar-gap { height: 1px; background: var(--grid); margin: 6px 6px; }
 
   /* 경기 */
+  .sec-label { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; font-weight: 700; color: var(--text-2); margin: 8px 4px 8px; }
+  .sec-label span { font-size: 12px; font-weight: 500; color: var(--text-3); }
+  .sec-label + .card { margin-top: 0; }
+  .up { display: grid; grid-template-columns: 52px 1fr auto; align-items: center; gap: 14px; padding: 16px 18px; }
+  .up-date { text-align: center; border-right: 1px solid var(--line); padding-right: 12px; }
+  .up-date span { display: block; font-size: 11px; color: var(--text-3); font-weight: 600; }
+  .up-date b { display: block; font-size: 22px; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
+  .up-main { min-width: 0; }
+  .up-main .opp { font-size: 16px; font-weight: 700; }
+  .up-main .place { font-size: 12px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .up-main .note { font-size: 12px; color: var(--text-2); margin-top: 2px; }
+  .up.first .dday { background: var(--ink); color: var(--ink-fg); }
   .match { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; }
   .match .date { font-size: 13px; color: var(--text-2); }
   .match .opp { font-size: 18px; font-weight: 700; }
@@ -164,6 +178,7 @@
   td.name { text-align: left; font-weight: 600; white-space: nowrap; }
   tr.mine td { background: var(--accent-soft); }
   th:nth-child(2) { text-align: left; }
+  .tbl-more { display: block; width: 100%; margin-top: 10px; padding: 11px; border: 0; border-radius: 12px; background: var(--surface-2); color: var(--text-2); font-size: 13px; font-weight: 600; cursor: pointer; }
 
   /* 홈 대시보드 (카톡 공유 이미지와 같은 화면) */
   .dash { background: var(--surface); border-radius: 24px; padding: 22px 20px 18px; box-shadow: var(--shadow); }
@@ -200,7 +215,7 @@
   .dash-foot { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--grid); font-size: 11px; color: var(--text-3); display: flex; justify-content: space-between; gap: 8px; }
   .go { display: block; width: 100%; margin: 12px 0; padding: 14px; border: 0; border-radius: 16px; background: var(--accent); color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; }
 
-  /* 팀 */
+  /* 회원·회칙 */
   .staff { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
   .staff div { background: var(--surface-2); border-radius: 14px; padding: 12px 14px; }
   .staff span { display: block; font-size: 12px; color: var(--text-3); }
@@ -238,7 +253,7 @@
 <body>
 <header class="wrap head">
   <div class="brand">
-    <div class="crest">GT</div>
+    <div class="crest" aria-hidden="true">GT</div>
     <div><h1 id="team">GT FC</h1><p id="intro"></p></div>
     <select class="period" id="period" aria-label="기간"></select>
   </div>
@@ -248,38 +263,24 @@
 <div class="tabs-bar">
   <nav class="wrap"><div class="tabs" id="tabs">
     <button data-t="home" class="on">홈</button>
-    <button data-t="att">출석</button>
     <button data-t="rec">기록</button>
     <button data-t="games">경기</button>
-    <button data-t="team">팀</button>
+    <button data-t="members">회원</button>
+    <button data-t="rules">회칙</button>
   </div></nav>
 </div>
 
 <main class="wrap">
   <section class="panel" id="p-home">
     <div class="dash" id="dash"></div>
-    <button class="go" id="go-att">내 출석 순위 보기</button>
+    <button class="go" id="go-rec">내 기록·전체 순위 보기</button>
   </section>
 
-  <section class="panel" id="p-att" hidden>
+  <section class="panel" id="p-rec" hidden>
     <div class="card">
       <label class="me-pick">내 이름 <select id="me"></select></label>
       <div id="mecard"></div>
     </div>
-    <div class="card">
-      <h2>출석 순위</h2>
-      <p class="sub" id="att-sub"></p>
-      <div class="bars" id="bars"></div>
-    </div>
-    <div class="card">
-      <h2>누적 출석 추이</h2>
-      <p class="sub">경기마다 쌓인 출석 횟수</p>
-      <div class="legend" id="legend"></div>
-      <div id="trend"></div>
-    </div>
-  </section>
-
-  <section class="panel" id="p-rec" hidden>
     <div class="rank-grid">
       <div class="card"><h2>득점</h2><p class="sub">골 수</p><ul class="rank-list" id="r-goal"></ul></div>
       <div class="card"><h2>도움</h2><p class="sub">어시스트 수</p><ul class="rank-list" id="r-assist"></ul></div>
@@ -289,17 +290,29 @@
       <h2>개인 기록표</h2>
       <p class="sub">머리글을 누르면 정렬됩니다. 용병은 제외.</p>
       <div class="tbl-wrap"><table id="tbl"></table></div>
+      <button class="tbl-more" id="tbl-more" hidden></button>
+    </div>
+    <div class="card">
+      <h2>출석 TOP 10</h2>
+      <p class="sub" id="att-sub"></p>
+      <div class="bars" id="bars"></div>
     </div>
   </section>
 
   <section class="panel" id="p-games" hidden>
+    <div class="sec-label">다가오는 경기<span id="up-sub"></span></div>
+    <div id="upcoming"></div>
+    <div class="sec-label" style="margin-top:20px">지난 경기<span id="past-sub"></span></div>
     <div id="games"></div>
   </section>
 
-  <section class="panel" id="p-team" hidden>
+  <section class="panel" id="p-members" hidden>
     <div class="card"><h2>운영진</h2><p class="sub" id="staff-sub"></p><div class="staff" id="staff"></div></div>
     <div class="card"><h2>회원 명부</h2><p class="sub" id="roster-sub"></p><div class="roster" id="roster"></div></div>
-    <div class="card"><h2 id="rules-title">회칙</h2><p class="sub">항목을 누르면 펼쳐집니다.</p><div id="rules"></div></div>
+  </section>
+
+  <section class="panel" id="p-rules" hidden>
+    <div class="card"><h2 id="rules-title">회칙</h2><p class="sub">장을 누르면 펼쳐집니다.</p><div id="rules"></div></div>
   </section>
 </main>
 
@@ -328,8 +341,23 @@ const VIEW = '<?= view ?>';
   const allMatches = (DATA.matches || []).slice().sort((a, b) => a.date.localeCompare(b.date));
   const allRecs = DATA.records || [];
 
-  // ---------- 기간 ----------
+  // ---------- 지난 경기 / 다가오는 경기 ----------
+  const pad = n => ('0' + n).slice(-2);
   const today = new Date();
+  const todayStr = `${today.getFullYear()}-${pad(today.getMonth() + 1)}-${pad(today.getDate())}`;
+  const hasScore = m => m.gf !== '' && m.ga !== '' && !isNaN(Number(m.gf)) && !isNaN(Number(m.ga));
+  const recDates = new Set(allRecs.map(r => r.date));
+  // 결과·기록이 없고 오늘 이후인 경기 = 일정. 나머지는 지난 경기(결과 미입력이면 '결과 대기')
+  const isUpcoming = m => !hasScore(m) && !recDates.has(m.date) && m.date >= todayStr;
+  const playedAll = allMatches.filter(m => !isUpcoming(m));
+  const upcoming = allMatches.filter(isUpcoming);
+  const dDay = d => {
+    const [y, m, dd] = d.split('-').map(Number);
+    const n = Math.round((new Date(y, m - 1, dd) - new Date(today.getFullYear(), today.getMonth(), today.getDate())) / 864e5);
+    return n === 0 ? '오늘' : `D-${n}`;
+  };
+
+  // ---------- 기간 ----------
   const thisYear = today.getFullYear();
   const years = [...new Set(allMatches.map(m => +m.date.slice(0, 4)).concat([thisYear]))].sort((a, b) => b - a);
   const opts = [];
@@ -343,7 +371,7 @@ const VIEW = '<?= view ?>';
     return h === 'ALL' || (h === 'H1' ? mo <= 6 : mo >= 7);
   }
   function defaultPeriod() {
-    const latest = allMatches.length ? allMatches[allMatches.length - 1].date : null;
+    const latest = playedAll.length ? playedAll[playedAll.length - 1].date : null;
     const y = latest ? latest.slice(0, 4) : String(thisYear);
     const h = latest ? (+latest.slice(5, 7) <= 6 ? 'H1' : 'H2') : (today.getMonth() < 6 ? 'H1' : 'H2');
     return `${y}-${h}`;
@@ -351,7 +379,7 @@ const VIEW = '<?= view ?>';
 
   // ---------- 집계 ----------
   function compute(key) {
-    const matches = allMatches.filter(m => inPeriod(m.date, key));
+    const matches = playedAll.filter(m => inPeriod(m.date, key));
     const dates = new Set(matches.map(m => m.date));
     const recs = allRecs.filter(r => dates.has(r.date));
     const st = {};
@@ -401,12 +429,15 @@ const VIEW = '<?= view ?>';
     $('intro').textContent = cfg['소개'] || '';
     if (cfg['공지']) { $('notice').hidden = false; $('notice').textContent = cfg['공지']; }
     const diff = S.gf - S.ga;
-    $('summary').innerHTML = [
-      [S.matches.length, '경기'],
-      [`${S.w}-${S.d}-${S.l}`, '승-무-패'],
-      [`${S.gf}:${S.ga}`, '득실'],
-      [(diff > 0 ? '+' : '') + diff, '득실차']
-    ].map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join('');
+    const stats = [
+      ['경기', `${S.matches.length}`],
+      ['전적', `${S.w}<small>승</small>${S.d}<small>무</small>${S.l}<small>패</small>`],
+      ['득실', `${S.gf}<small>:</small>${S.ga}`],
+      ['득실차', (diff > 0 ? '+' : diff < 0 ? '−' : '') + Math.abs(diff)]
+    ].map(([t, v]) => `<div><span>${t}</span><b>${v}</b></div>`).join('');
+    const nx = upcoming[0];
+    const next = nx ? `<div class="hero-next"><em>다음 경기</em><b>${fmtLong(nx.date)}${nx.time ? ' ' + esc(String(nx.time).split('~')[0]) : ''}</b><span class="at">${esc(nx.opp ? 'vs ' + nx.opp : nx.place || '')}</span><span class="dday">${dDay(nx.date)}</span></div>` : '';
+    $('summary').innerHTML = `<div class="hero-stats">${stats}</div>${next}`;
   }
 
   function renderMe() {
@@ -414,23 +445,22 @@ const VIEW = '<?= view ?>';
     $('me').innerHTML = `<option value="">선택하세요</option>` + names.map(n => `<option ${n === ME ? 'selected' : ''}>${esc(n)}</option>`).join('');
     const box = $('mecard');
     if (!S.matches.length) { box.innerHTML = `<div class="empty">이 기간에 기록된 경기가 없습니다.</div>`; return; }
-    if (!ME || !memberSet.has(ME)) { box.innerHTML = `<p class="me-msg">이름을 고르면 내 출석 순위와 1위까지 남은 횟수를 보여 드립니다.</p>`; return; }
+    if (!ME || !memberSet.has(ME)) { box.innerHTML = `<p class="me-msg" style="margin:0">이름을 고르면 내 출석 순위와 골·도움, 1위까지 남은 횟수를 보여 드립니다.</p>`; return; }
     const r = ranked(S.list, 'att');
     const me = r.find(s => s.name === ME);
     const top = r[0].att;
     const above = r.filter(s => s.att > me.att).map(s => s.att);
     const next = above.length ? Math.min(...above) : null;
-    const rate = Math.round((me.att / S.matches.length) * 100);
     const tied = r.filter(s => s.att === me.att).length;
     let msg;
-    if (me.rank === 1) msg = tied > 1 ? `공동 1위입니다. 한 번만 더 나오면 단독 1위!` : `현재 출석 1위입니다. 2위와 <strong>${me.att - (r.find(s => s.att < me.att) || { att: me.att }).att}회</strong> 차이.`;
-    else msg = `바로 위 순위까지 <strong>${next - me.att}회</strong>, 1위까지 <strong>${top - me.att}회</strong> 남았습니다.`;
+    if (me.rank === 1) msg = tied > 1 ? `출석 공동 1위입니다. 한 번만 더 나오면 단독 1위!` : `출석 1위입니다. 2위와 <strong>${me.att - (r.find(s => s.att < me.att) || { att: me.att }).att}회</strong> 차이.`;
+    else msg = `바로 위 순위까지 <strong>${next - me.att}회</strong>, 출석 1위까지 <strong>${top - me.att}회</strong> 남았습니다.`;
     box.innerHTML = `
-      <div class="me-rank"><b>${me.rank}위</b><span>/ ${r.length}명${tied > 1 ? ` · 공동 ${tied}명` : ''}</span></div>
       <div class="me-stats">
-        <div><b>${me.att}회</b><span>출석</span></div>
-        <div><b>${rate}%</b><span>출석률</span></div>
-        <div><b>${top - me.att}회</b><span>1위와 차이</span></div>
+        <div><b>${me.rank}위</b><span>출석 순위</span></div>
+        <div><b>${me.att}회</b><span>출석 ${Math.round((me.att / S.matches.length) * 100)}%</span></div>
+        <div><b>${me.goal}</b><span>골</span></div>
+        <div><b>${me.assist}</b><span>도움</span></div>
       </div>
       <p class="me-msg">${msg}</p>`;
   }
@@ -439,85 +469,31 @@ const VIEW = '<?= view ?>';
     const label = $('period').selectedOptions[0].textContent;
     $('att-sub').textContent = `${label} · 총 ${S.matches.length}경기 · 동률은 같은 순위`;
     if (!S.matches.length) { $('bars').innerHTML = `<div class="empty">기록이 없습니다.</div>`; return; }
-    const r = ranked(S.list, 'att');
+    const r = ranked(S.list, 'att').filter(s => s.att > 0);
+    if (!r.length) { $('bars').innerHTML = `<div class="empty">기록이 없습니다.</div>`; return; }
+    const shown = r.filter(s => s.rank <= 10).slice(0, 12);
+    const lastRank = shown[shown.length - 1].rank;
+    const hidden = r.filter(s => s.rank === lastRank).length - shown.filter(s => s.rank === lastRank).length;
+    const mine = ME && !shown.some(s => s.name === ME) ? ranked(S.list, 'att').find(s => s.name === ME) : null;
     const max = Math.max(1, r[0].att);
-    $('bars').innerHTML = r.map(s => `
-      <div class="bar-row ${s.name === ME ? 'me' : ''} ${s.rank <= 3 && s.att > 0 ? 'podium' : ''}" data-n="${esc(s.name)}" data-a="${s.att}" data-r="${s.rank}">
+    const row = s => `
+      <div class="bar-row ${s.name === ME ? 'me' : ''} ${s.rank <= 3 ? 'podium' : ''}" data-n="${esc(s.name)}" data-a="${s.att}" data-r="${s.rank}">
         <span class="bar-rank">${s.rank}</span>
         <span class="bar-name">${esc(s.name)}</span>
-        <span class="bar-track"><span class="bar-fill" style="width:${(s.att / max) * 86}%"></span><span class="bar-val">${s.att}</span></span>
-      </div>`).join('');
-    $('bars').querySelectorAll('.bar-row').forEach(row => {
-      const show = e => {
-        const a = +row.dataset.a, rect = row.getBoundingClientRect();
-        showTip(`<b>${row.dataset.r}위 ${esc(row.dataset.n)}</b><br>출석 ${a}회 · 출석률 ${Math.round((a / S.matches.length) * 100)}%`, rect.left + rect.width / 2, rect.top);
+        <span class="bar-track"><span class="bar-fill" style="width:${(s.att / max) * 82}%"></span><span class="bar-val">${s.att}회</span></span>
+      </div>`;
+    $('bars').innerHTML = shown.map(row).join('')
+      + (hidden > 0 ? `<div class="more">외 ${hidden}명 동률</div>` : '')
+      + (mine ? `<div class="bar-gap"></div>${row(mine)}` : '');
+    $('bars').querySelectorAll('.bar-row').forEach(el => {
+      const show = () => {
+        const a = +el.dataset.a, rect = el.getBoundingClientRect();
+        showTip(`<b>${el.dataset.r}위 ${esc(el.dataset.n)}</b><br>출석 ${a}회 · 출석률 ${Math.round((a / S.matches.length) * 100)}%`, rect.left + rect.width / 2, rect.top);
       };
-      row.addEventListener('mouseenter', show);
-      row.addEventListener('mouseleave', hideTip);
-      row.addEventListener('click', () => { ME = row.dataset.n; store.set('gtfc_me', ME); renderAll(); });
+      el.addEventListener('mouseenter', show);
+      el.addEventListener('mouseleave', hideTip);
+      el.addEventListener('click', () => { ME = el.dataset.n; store.set('gtfc_me', ME); renderAll(); });
     });
-  }
-
-  function renderTrend() {
-    const box = $('trend');
-    const ms = S.matches;
-    if (ms.length < 1) { box.innerHTML = `<div class="empty">기록이 없습니다.</div>`; $('legend').innerHTML = ''; return; }
-    const r = ranked(S.list, 'att');
-    const leader = r[0];
-    const meOk = ME && memberSet.has(ME);
-    const byDate = {};
-    S.recs.forEach(x => { if (memberSet.has(x.name)) (byDate[x.date] = byDate[x.date] || {})[x.name] = ((byDate[x.date] || {})[x.name] || 0) + x.att; });
-    const cum = name => { let c = 0; return ms.map(m => (c += ((byDate[m.date] || {})[name] || 0))); };
-    let tot = 0;
-    const avg = ms.map(m => { tot += Object.values(byDate[m.date] || {}).reduce((a, b) => a + b, 0); return +(tot / members.length).toFixed(1); });
-    const series = [];
-    if (!(meOk && ME === leader.name)) series.push({ key: 'leader', name: `1위 ${leader.name}`, color: 'var(--leader)', data: cum(leader.name) });
-    if (meOk) series.push({ key: 'me', name: ME === leader.name ? `나 (1위)` : '나', color: 'var(--me)', data: cum(ME) });
-    series.push({ key: 'avg', name: '팀 평균', color: 'var(--text-3)', data: avg, dash: true });
-
-    $('legend').innerHTML = series.map(s => `<span><i class="${s.dash ? 'avg' : ''}" style="${s.dash ? '' : 'background:' + s.color}"></i>${esc(s.name)}</span>`).join('');
-
-    const W = box.clientWidth || 340, H = 200, pl = 28, pr = 56, pt = 10, pb = 26;
-    const maxY = Math.max(1, ...series.flatMap(s => s.data));
-    const n = ms.length;
-    const x = i => n === 1 ? pl + (W - pl - pr) / 2 : pl + (i / (n - 1)) * (W - pl - pr);
-    const y = v => pt + (1 - v / maxY) * (H - pt - pb);
-    const step = Math.max(1, Math.ceil(maxY / 4));
-    let g = '';
-    for (let v = 0; v <= maxY; v += step) g += `<line x1="${pl}" x2="${W - pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${pl - 6}" y="${y(v) + 4}" font-size="11" fill="var(--text-3)" text-anchor="end">${v}</text>`;
-    const lbl = [0, n - 1].filter((v, i, a) => a.indexOf(v) === i);
-    lbl.forEach(i => (g += `<text x="${x(i)}" y="${H - 6}" font-size="11" fill="var(--text-3)" text-anchor="${n === 1 ? 'middle' : i === 0 ? 'start' : 'end'}">${fmtDate(ms[i].date)}</text>`));
-
-    // 끝점 라벨이 겹치지 않게 세로 위치 조정
-    const ends = series.map(s => ({ s, y: y(s.data[n - 1]) })).sort((a, b) => a.y - b.y);
-    for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 14) ends[i].y = ends[i - 1].y + 14;
-
-    let lines = '';
-    series.forEach(s => {
-      const pts = s.data.map((v, i) => `${x(i)},${y(v)}`).join(' ');
-      lines += n > 1
-        ? `<polyline points="${pts}" fill="none" stroke="${s.color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" ${s.dash ? 'stroke-dasharray="4 3"' : ''}/>`
-        : '';
-      lines += `<circle cx="${x(n - 1)}" cy="${y(s.data[n - 1])}" r="4" fill="${s.color}" stroke="var(--surface)" stroke-width="2"/>`;
-    });
-    ends.forEach(e => (lines += `<text x="${x(n - 1) + 8}" y="${e.y + 4}" font-size="12" font-weight="700" fill="var(--text)">${e.s.data[n - 1]}<tspan font-weight="400" fill="var(--text-2)"> ${esc(e.s.key === 'avg' ? '평균' : e.s.key === 'me' ? '나' : '1위')}</tspan></text>`));
-
-    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="누적 출석 추이">${g}${lines}<line id="xh" y1="${pt}" y2="${H - pb}" stroke="var(--text-3)" stroke-width="1" opacity="0"/><rect x="${pl}" y="0" width="${W - pl - pr}" height="${H}" fill="transparent" id="hit"/></svg>`;
-    const svg = box.querySelector('svg'), xh = box.querySelector('#xh');
-    const move = e => {
-      const pt0 = e.touches ? e.touches[0] : e;
-      const rect = svg.getBoundingClientRect();
-      const px = (pt0.clientX - rect.left) * (W / rect.width);
-      const i = n === 1 ? 0 : Math.max(0, Math.min(n - 1, Math.round(((px - pl) / (W - pl - pr)) * (n - 1))));
-      xh.setAttribute('x1', x(i)); xh.setAttribute('x2', x(i)); xh.setAttribute('opacity', 1);
-      const m = ms[i];
-      showTip(`<b>${fmtDate(m.date)} vs ${esc(m.opp || '')}</b><br>` + series.map(s => `<i style="background:${s.color}"></i>${esc(s.name)} ${s.data[i]}회`).join('<br>'),
-        rect.left + x(i) * (rect.width / W), rect.top + 10);
-    };
-    const leave = () => { xh.setAttribute('opacity', 0); hideTip(); };
-    const hit = box.querySelector('#hit');
-    hit.addEventListener('mousemove', move); hit.addEventListener('mouseleave', leave);
-    hit.addEventListener('touchstart', move, { passive: true }); hit.addEventListener('touchmove', move, { passive: true }); hit.addEventListener('touchend', leave);
   }
 
   function renderPoints() {
@@ -531,10 +507,29 @@ const VIEW = '<?= view ?>';
   }
 
   function renderGames() {
+    $('up-sub').textContent = upcoming.length ? `${upcoming.length}경기` : '';
+    $('upcoming').innerHTML = upcoming.length
+      ? upcoming.map((m, i) => {
+        const [, mo, dd] = m.date.split('-').map(Number);
+        const wd = WD[new Date(+m.date.slice(0, 4), mo - 1, dd).getDay()];
+        return `<div class="card up ${i === 0 ? 'first' : ''}">
+          <div class="up-date"><span>${mo}월</span><b>${dd}</b><span>${wd}요일</span></div>
+          <div class="up-main">
+            <div class="opp">${m.opp ? 'vs ' + esc(m.opp) : '상대 미정'}</div>
+            <div class="place">${[m.time, m.place].filter(Boolean).map(esc).join(' · ')}</div>
+            ${m.note ? `<div class="note">${esc(m.note)}</div>` : ''}
+          </div>
+          <span class="dday">${dDay(m.date)}</span>
+        </div>`;
+      }).join('')
+      : `<div class="card empty" style="padding:22px 0">등록된 일정이 없습니다.${cfg['소개'] ? `<br><span style="font-size:12px">${esc(cfg['소개'])}</span>` : ''}</div>`;
+
     const ms = S.matches.slice().reverse();
+    const label = $('period').selectedOptions[0].textContent;
+    $('past-sub').textContent = `${label} · ${ms.length}경기`;
     if (!ms.length) { $('games').innerHTML = `<div class="card empty">이 기간에 기록된 경기가 없습니다.</div>`; return; }
     $('games').innerHTML = ms.map(m => {
-      const a = Number(m.gf), b = Number(m.ga), has = m.gf !== '' && m.ga !== '' && !isNaN(a) && !isNaN(b);
+      const a = Number(m.gf), b = Number(m.ga), has = hasScore(m);
       const res = has ? (a > b ? 'W' : a < b ? 'L' : 'D') : '';
       const recs = S.recs.filter(r => r.date === m.date);
       const guests = recs.filter(r => !memberSet.has(r.name)).length;
@@ -552,7 +547,7 @@ const VIEW = '<?= view ?>';
     }).join('');
   }
 
-  let sortKey = 'att';
+  let sortKey = 'att', tblAll = false;
   function renderTable() {
     const cols = [['no', '번호'], ['name', '이름'], ['att', '출석'], ['goal', '골'], ['assist', '도움'], ['point', '공P']];
     const rows = S.list.slice().sort((a, b) =>
@@ -560,8 +555,10 @@ const VIEW = '<?= view ?>';
         : sortKey === 'no' ? (Number(a.no) || 999) - (Number(b.no) || 999)
           : b[sortKey] - a[sortKey] || a.name.localeCompare(b.name, 'ko'));
     $('tbl').innerHTML = `<thead><tr>${cols.map(([k, t]) => `<th data-k="${k}" class="${k === sortKey ? 'sorted' : ''}">${t}</th>`).join('')}</tr></thead>
-      <tbody>${rows.map(s => `<tr class="${s.name === ME ? 'mine' : ''}"><td>${esc(s.no)}</td><td class="name">${esc(s.name)}</td><td>${s.att}</td><td>${s.goal}</td><td>${s.assist}</td><td>${s.point}</td></tr>`).join('')}</tbody>`;
+      <tbody>${(tblAll ? rows : rows.slice(0, 10).concat(rows.slice(10).filter(s => s.name === ME))).map(s => `<tr class="${s.name === ME ? 'mine' : ''}"><td>${esc(s.no)}</td><td class="name">${esc(s.name)}</td><td>${s.att}</td><td>${s.goal}</td><td>${s.assist}</td><td>${s.point}</td></tr>`).join('')}</tbody>`;
     $('tbl').querySelectorAll('th').forEach(th => th.addEventListener('click', () => { sortKey = th.dataset.k; renderTable(); }));
+    $('tbl-more').hidden = rows.length <= 10;
+    $('tbl-more').textContent = tblAll ? '접기' : `전체 ${rows.length}명 보기`;
   }
 
   function renderDash() {
@@ -644,25 +641,24 @@ const VIEW = '<?= view ?>';
   function renderAll() {
     const key = $('period').value;
     S = compute(key);
-    renderHeader(key); renderDash(); renderTeam(); renderMe(); renderBars(key); renderTrend(); renderPoints(); renderGames(); renderTable();
+    renderHeader(key); renderDash(); renderTeam(); renderMe(); renderBars(key); renderPoints(); renderGames(); renderTable();
     $('foot').textContent = `${cfg['팀명'] || 'GT FC'} · 마지막 갱신 ${DATA.updated || ''}`;
   }
 
   // ---------- 이벤트 ----------
   if (VIEW === 'card') document.body.classList.add('card-mode');
-  $('go-att').addEventListener('click', () => document.querySelector('#tabs [data-t="att"]').click());
+  const openTab = t => {
+    document.querySelectorAll('#tabs button').forEach(x => x.classList.toggle('on', x.dataset.t === t));
+    document.querySelectorAll('.panel').forEach(p => (p.hidden = p.id !== 'p-' + t));
+    hideTip();
+    scrollTo({ top: 0 });
+  };
+  $('tbl-more').addEventListener('click', () => { tblAll = !tblAll; renderTable(); });
+  $('go-rec').addEventListener('click', () => openTab('rec'));
   $('period').value = defaultPeriod();
   $('period').addEventListener('change', renderAll);
   $('me').addEventListener('change', e => { ME = e.target.value; store.set('gtfc_me', ME); renderAll(); });
-  $('tabs').addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return;
-    document.querySelectorAll('#tabs button').forEach(x => x.classList.toggle('on', x === b));
-    document.querySelectorAll('.panel').forEach(p => (p.hidden = p.id !== 'p-' + b.dataset.t));
-    hideTip();
-    if (b.dataset.t === 'att') renderTrend();
-    scrollTo({ top: 0 });
-  });
-  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(renderTrend, 150); });
+  $('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) openTab(b.dataset.t); });
   addEventListener('scroll', hideTip, { passive: true });
   renderAll();
 })();
