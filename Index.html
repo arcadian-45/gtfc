@@ -83,11 +83,12 @@
   .eyebrow i { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: var(--text-3); margin: 0 7px 2px; opacity: .6; }
   .brand { position: relative; display: flex; align-items: center; gap: 14px; padding: 12px 18px 16px; }
   /* 단색 모노그램: 라이트=검정 바탕, 다크=흰 바탕. 바깥 얇은 링 */
-  /* 엠블럼: 옅은 형광 노랑 + 유니폼 핀스트라이프 + 윗부분 은은한 광택 */
+  /* 엠블럼: 옅은 형광 노랑 + 방패 라인 + 윗부분 은은한 광택 */
   .crest { position: relative; overflow: hidden; width: 48px; height: 48px; border-radius: 15px; background: var(--crest-bg); color: var(--crest-fg); display: grid; place-items: center; font-weight: 800; font-size: 16px; letter-spacing: -0.04em; flex: none; box-shadow: 0 0 0 3px var(--surface), 0 0 0 4px var(--line), 0 6px 14px rgba(150, 170, 40, .16); }
-  .crest::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(135deg, rgba(60, 80, 0, .07) 0 2px, transparent 2px 7px); }
+  /* 방패형 엠블럼 라인 + 별 (아이콘 안에 옅게) */
+  .crest::before { content: ""; position: absolute; inset: 0; background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%232a3410' stroke-linejoin='round'><path d='M24 6.5 37 10.5v13c0 8.6-6 14.6-13 17.5-7-2.9-13-8.9-13-17.5v-13z' stroke-opacity='.42' stroke-width='1.3'/><path d='M24 9.6 34.2 12.7v10.8c0 7-4.8 12-10.2 14.4-5.4-2.4-10.2-7.4-10.2-14.4V12.7z' stroke-opacity='.18' stroke-width='.9'/><path d='M11.5 16.5h25' stroke-opacity='.3' stroke-width='1'/><path d='M24 11.3l.7 1.5 1.6.2-1.2 1.1.3 1.6-1.4-.8-1.4.8.3-1.6-1.2-1.1 1.6-.2z' fill='%232a3410' fill-opacity='.45' stroke='none'/></svg>") center / 100% 100% no-repeat; }
   .crest::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255, 255, 255, .35) 0%, rgba(255, 255, 255, 0) 50%); }
-  .crest b { position: relative; z-index: 1; font-weight: 800; }
+  .crest b { position: relative; z-index: 1; font-weight: 800; font-size: 13.5px; margin-top: 7px; }
   .brand > div { min-width: 0; }
   .brand h1 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.2; }
   .chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
@@ -205,7 +206,7 @@
   .dash { background: var(--surface); border-radius: 24px; padding: 22px 20px 18px; box-shadow: var(--shadow); }
   .dash-top { display: flex; align-items: center; gap: 10px; }
   .dash-top .crest { width: 34px; height: 34px; border-radius: 11px; font-size: 12px; box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px var(--line); }
-  .dash-top .crest b { display: inline; font-size: 12px; }
+  .dash-top .crest b { display: inline; font-size: 10px; margin-top: 5px; }
   .dash-top b { display: block; font-size: 16px; font-weight: 800; }
   .dash-top span { display: block; font-size: 12px; color: var(--text-3); }
   .dm { background: var(--hero); border-radius: 18px; padding: 16px 14px 14px; margin: 16px 0 14px; text-align: center; }
