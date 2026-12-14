@@ -95,17 +95,19 @@
   .chips span { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 500; color: var(--text-2); background: var(--chip-bg); border: 1px solid var(--line); border-radius: 999px; padding: 3px 9px 3px 7px; white-space: nowrap; }
   .chips svg { width: 12px; height: 12px; flex: none; color: var(--text-3); }
   .period { flex: none; background: var(--chip-bg); border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; font-size: 12.5px; font-weight: 600; }
-  .hero-stats { position: relative; display: grid; grid-template-columns: .8fr 1.5fr 1fr .9fr; padding: 14px 4px 14px; border-top: 1px solid var(--line); }
-  .hero-stats div { padding: 0 12px; position: relative; min-width: 0; }
-  .hero-stats div + div::before { content: ""; position: absolute; left: 0; top: 4px; bottom: 4px; border-left: 1px solid var(--line); }
-  .hero-stats span { display: block; font-size: 11px; color: var(--text-3); font-weight: 500; margin-bottom: 3px; }
-  .hero-stats b { display: block; font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; white-space: nowrap; line-height: 1.25; }
-  .hero-stats small { font-size: 12px; font-weight: 500; color: var(--text-2); margin: 0 4px 0 1px; }
-  .hero-stats small:last-child { margin-right: 0; }
-  .hero-next { position: relative; display: flex; align-items: center; gap: 10px; border-top: 1px solid var(--line); padding: 11px 16px; font-size: 13px; color: var(--text-2); }
-  .hero-next em { font-style: normal; font-size: 11px; font-weight: 600; color: var(--text-3); flex: none; }
-  .hero-next b { color: var(--text); font-weight: 600; flex: none; }
-  .hero-next .at { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .hero-sched { position: relative; border-top: 1px solid var(--line); padding: 10px 16px 6px 18px; }
+  .hs-head { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 700; letter-spacing: .02em; color: var(--text-3); margin-bottom: 2px; min-height: 20px; }
+  .hs-head button { border: 0; background: none; padding: 2px 0; font-size: 11.5px; font-weight: 600; color: var(--text-2); cursor: pointer; }
+  .hero-sched ul { list-style: none; margin: 0; padding: 0; }
+  .hero-sched li { display: flex; align-items: center; gap: 10px; padding: 8px 0; font-size: 13px; color: var(--text-2); }
+  .hero-sched li + li { border-top: 1px solid var(--grid); }
+  .hero-sched .d { flex: none; width: 56px; white-space: nowrap; }
+  .hero-sched .d b { font-size: 15px; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+  .hero-sched .wd { font-size: 11px; color: var(--text-3); margin-left: 3px; }
+  .hero-sched .t { flex: none; width: 38px; font-variant-numeric: tabular-nums; color: var(--text); font-weight: 500; }
+  .hero-sched .at { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hero-sched .at i { font-style: normal; color: var(--text-3); margin-left: 6px; }
+  .hero-sched li.tbd .at { color: var(--text-3); }
   .dday { margin-left: auto; flex: none; font-size: 11px; font-weight: 700; color: var(--text); background: var(--surface-2); border-radius: 999px; padding: 3px 9px; font-variant-numeric: tabular-nums; }
   .notice { background: var(--accent-soft); color: var(--text); font-size: 13px; padding: 10px 14px; border-radius: 14px; margin-bottom: 12px; }
   .tabs-bar { position: sticky; top: 0; z-index: 20; background: var(--bg); padding: 8px 0; }
@@ -226,10 +228,6 @@
   .dm-who { font-size: 13px; color: var(--text-2); margin-top: 12px; line-height: 1.7; }
   .dm-who b { color: var(--text); font-weight: 600; }
   .dm-who em { font-style: normal; color: var(--text-3); margin-right: 4px; }
-  .dn { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; padding: 11px 14px; border: 1px solid var(--line); border-radius: 14px; font-size: 13px; color: var(--text-2); }
-  .dn em { font-style: normal; font-size: 11px; font-weight: 600; color: var(--text-3); flex: none; }
-  .dn b { color: var(--text); font-weight: 700; flex: none; }
-  .dn .at { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
   .ds { display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; padding: 2px 0 14px; border-bottom: 1px solid var(--grid); }
   .ds b { display: block; font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; }
   .ds span { font-size: 11px; color: var(--text-3); }
@@ -274,7 +272,6 @@
   footer { text-align: center; font-size: 12px; color: var(--text-3); padding: 0 0 30px; }
 
   @media (max-width: 420px) {
-    .hero-stats b { font-size: 18px; }
     .eyebrow { letter-spacing: .08em; font-size: 10px; }
     .rank-grid { grid-template-columns: 1fr; }
     .me-rank b { font-size: 42px; }
@@ -406,12 +403,6 @@ const VIEW = '<?= view ?>';
   const NEXT = upcoming.length && upcoming[0].date <= nextSat
     ? { m: upcoming[0] }
     : { date: nextSat, rest: nextSat.slice(5, 7) === '01' };
-  const nextWhen = m => `${fmtLong(m.date)}${m.time ? ' ' + esc(String(m.time).split('~')[0]) : ''}`;
-  const nextWhat = m => esc(m.opp ? 'vs ' + m.opp + (m.place ? ' · ' + m.place : '') : m.place || '');
-  function nextRow(cls) {
-    if (NEXT.m) return `<div class="${cls}"><em>다음 경기</em><b>${nextWhen(NEXT.m)}</b><span class="at">${nextWhat(NEXT.m)}</span><span class="dday">${dDay(NEXT.m.date)}</span></div>`;
-    return `<div class="${cls}"><em>다음 경기</em><b>${fmtLong(NEXT.date)}</b><span class="at">${NEXT.rest ? '1월 휴식기' : '일정 미정'}</span><span class="dday tbd">${NEXT.rest ? '휴식' : '미정'}</span></div>`;
-  }
 
   // ---------- 기간 ----------
   const thisYear = today.getFullYear();
@@ -499,15 +490,20 @@ const VIEW = '<?= view ?>';
     });
     $('intro').innerHTML = chips.map(([k, v]) => `<span>${ICON[k] || ''}${esc(v)}</span>`).join('');
     if (cfg['공지']) { $('notice').hidden = false; $('notice').textContent = cfg['공지']; }
-    const diff = S.gf - S.ga;
-    const stats = [
-      ['경기', `${S.matches.length}`],
-      ['전적', `${S.w}<small>승</small>${S.d}<small>무</small>${S.l}<small>패</small>`],
-      ['득실', `${S.gf}<small>:</small>${S.ga}`],
-      ['득실차', (diff > 0 ? '+' : diff < 0 ? '−' : '') + Math.abs(diff)]
-    ].map(([t, v]) => `<div><span>${t}</span><b>${v}</b></div>`).join('');
-    const next = nextRow('hero-next');
-    $('summary').innerHTML = `<div class="hero-stats">${stats}</div>${next}`;
+    // 다음 일정 최대 3줄: 바로 다음 토요일이 미확정이면 '일정 미정' 줄을 맨 앞에
+    const rows = [];
+    if (!NEXT.m) rows.push({ date: NEXT.date, tbd: true });
+    upcoming.forEach(m => rows.push({ date: m.date, m }));
+    const line = r => {
+      const [, mo, dd] = r.date.split('-').map(Number);
+      const wd = WD[new Date(+r.date.slice(0, 4), mo - 1, dd).getDay()];
+      const day = `<b>${mo}.${dd}</b><span class="wd">${wd}</span>`;
+      if (r.tbd) return `<li class="tbd"><span class="d">${day}</span><span class="t"></span><span class="at">${NEXT.rest ? '1월 휴식기' : '일정 미정'}</span><span class="dday tbd">${NEXT.rest ? '휴식' : '미정'}</span></li>`;
+      const m = r.m;
+      return `<li><span class="d">${day}</span><span class="t">${esc(String(m.time || '').split('~')[0])}</span><span class="at">${esc(m.place || '장소 미정')}${m.opp ? `<i>vs ${esc(m.opp)}</i>` : ''}</span><span class="dday">${dDay(m.date)}</span></li>`;
+    };
+    $('summary').innerHTML = `<div class="hero-sched"><div class="hs-head">다음 일정${rows.length > 3 ? `<button type="button" id="hs-more">전체 ${upcoming.length}경기 보기</button>` : ''}</div><ul>${rows.slice(0, 3).map(line).join('')}</ul></div>`;
+    const more = $('hs-more'); if (more) more.addEventListener('click', () => openTab('games'));
   }
 
   function renderMe() {
@@ -576,6 +572,7 @@ const VIEW = '<?= view ?>';
     draw('r-goal', 'goal', '골'); draw('r-assist', 'assist', '개'); draw('r-point', 'point', 'P');
   }
 
+  let pastAll = false;
   function renderGames() {
     $('up-sub').textContent = upcoming.length ? `확정 ${upcoming.length}경기` : '';
     const tbdCard = NEXT.m ? '' : (() => {
@@ -606,7 +603,7 @@ const VIEW = '<?= view ?>';
     const label = $('period').selectedOptions[0].textContent;
     $('past-sub').textContent = `${label} · ${ms.length}경기`;
     if (!ms.length) { $('games').innerHTML = `<div class="card empty">이 기간에 기록된 경기가 없습니다.</div>`; return; }
-    $('games').innerHTML = ms.map(m => {
+    $('games').innerHTML = ms.map((m, idx) => {
       const a = Number(m.gf), b = Number(m.ga), has = hasScore(m);
       const res = has ? (a > b ? 'W' : a < b ? 'L' : 'D') : '';
       const recs = S.recs.filter(r => r.date === m.date);
@@ -614,15 +611,17 @@ const VIEW = '<?= view ?>';
       const list = (f, u) => recs.filter(r => r[f] > 0).map(r => `${esc(r.name)}${r[f] > 1 ? ` ${r[f]}${u}` : ''}`).join(', ');
       const goals = list('goal', '골'), assists = list('assist', '개');
       const detail = (m.detail || '').split(/[,/]/).map(s => s.trim()).filter(Boolean);
-      return `<div class="card match">
+      return `${idx === 1 ? `<div id="past-rest" ${pastAll ? '' : 'hidden'}>` : ''}<div class="card match">
         <div class="date">${fmtDate(m.date)} ${esc(m.time || '')}</div>
         <div class="opp">vs ${esc(m.opp || '미정')}</div>
         <div class="place">${esc(m.place || '')}${recs.length ? ` · 참석 ${recs.length - guests}명${guests ? ` + 용병 ${guests}명` : ''}` : ''}</div>
         <div class="score">${has ? `<b>${a}:${b}</b><span class="res ${res}">${{ W: '승', L: '패', D: '무' }[res]}</span>` : '<span class="place">결과 대기</span>'}</div>
         ${detail.length ? `<div class="detail">${detail.map((s, i) => `<span>${i + 1}경기 ${esc(s)}</span>`).join('')}</div>` : ''}
         ${goals || assists ? `<div class="who">${goals ? `득점 <b>${goals}</b>` : ''}${goals && assists ? '<br>' : ''}${assists ? `도움 <b>${assists}</b>` : ''}</div>` : ''}
-      </div>`;
-    }).join('');
+      </div>${idx === ms.length - 1 && idx > 0 ? '</div>' : ''}`;
+    }).join('') + (ms.length > 1 ? `<button class="tbl-more" id="past-more">${pastAll ? '접기' : `이전 경기 ${ms.length - 1}개 더 보기`}</button>` : '');
+    const pm = $('past-more');
+    if (pm) pm.addEventListener('click', () => { pastAll = !pastAll; renderGames(); });
   }
 
   let sortKey = 'att', tblAll = false;
@@ -683,7 +682,6 @@ const VIEW = '<?= view ?>';
           <div><em>참석</em>${recs.length - guests}명${guests ? ` + 용병 ${guests}명` : ''}</div>
         </div>
       </div>
-      ${nextRow('dn')}
       <div class="ds">
         <div><b>${ms.length}</b><span>경기</span></div>
         <div><b>${S.w}-${S.d}-${S.l}</b><span>승-무-패</span></div>
