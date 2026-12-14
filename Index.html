@@ -64,23 +64,30 @@
   button, select { font: inherit; color: inherit; }
 
   /* 헤더 */
-  .head { padding-top: 24px; }
-  .brand { display: flex; align-items: center; gap: 12px; }
-  /* 단색 모노그램: 라이트=검정 바탕, 다크=흰 바탕 */
-  .crest { width: 40px; height: 40px; border-radius: 12px; background: var(--ink); color: var(--ink-fg); display: grid; place-items: center; font-weight: 800; font-size: 14px; letter-spacing: -0.04em; flex: none; }
+  .head { padding-top: 16px; }
+  /* 팀 카드: 브랜드 + 요약 통계 + 다음 경기 */
+  .club { position: relative; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; margin-bottom: 12px; box-shadow: var(--shadow); }
+  .pitch { position: absolute; top: -10px; right: -18px; width: 250px; height: 168px; color: var(--text); opacity: .08; pointer-events: none; -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 45%); mask-image: linear-gradient(to right, transparent 0%, #000 45%); }
+  .club-top { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px 0 18px; }
+  .eyebrow { font-size: 10.5px; font-weight: 700; letter-spacing: .14em; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .eyebrow i { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: var(--text-3); margin: 0 7px 2px; opacity: .6; }
+  .brand { position: relative; display: flex; align-items: center; gap: 14px; padding: 12px 18px 16px; }
+  /* 단색 모노그램: 라이트=검정 바탕, 다크=흰 바탕. 바깥 얇은 링 */
+  .crest { width: 48px; height: 48px; border-radius: 15px; background: var(--ink); color: var(--ink-fg); display: grid; place-items: center; font-weight: 800; font-size: 16px; letter-spacing: -0.04em; flex: none; box-shadow: 0 0 0 3px var(--surface), 0 0 0 4px var(--line); }
   .brand > div { min-width: 0; }
-  .brand h1 { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.25; }
-  .brand p { margin: 2px 0 0; font-size: 12px; color: var(--text-3); line-height: 1.4; word-break: keep-all; }
-  .period { margin-left: auto; flex: none; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 7px 12px; font-size: 13px; font-weight: 600; }
-  .hero { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; margin: 18px 0 12px; overflow: hidden; }
-  .hero-stats { display: grid; grid-template-columns: .8fr 1.5fr 1fr .9fr; padding: 16px 4px 15px; }
+  .brand h1 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.2; }
+  .chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+  .chips span { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 500; color: var(--text-2); background: var(--surface-2); border-radius: 999px; padding: 3px 9px 3px 7px; white-space: nowrap; }
+  .chips svg { width: 12px; height: 12px; flex: none; color: var(--text-3); }
+  .period { flex: none; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; font-size: 12.5px; font-weight: 600; }
+  .hero-stats { position: relative; display: grid; grid-template-columns: .8fr 1.5fr 1fr .9fr; padding: 14px 4px 14px; border-top: 1px solid var(--line); background: var(--surface); }
   .hero-stats div { padding: 0 12px; position: relative; min-width: 0; }
   .hero-stats div + div::before { content: ""; position: absolute; left: 0; top: 4px; bottom: 4px; border-left: 1px solid var(--line); }
   .hero-stats span { display: block; font-size: 11px; color: var(--text-3); font-weight: 500; margin-bottom: 3px; }
   .hero-stats b { display: block; font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; white-space: nowrap; line-height: 1.25; }
   .hero-stats small { font-size: 12px; font-weight: 500; color: var(--text-2); margin: 0 4px 0 1px; }
   .hero-stats small:last-child { margin-right: 0; }
-  .hero-next { display: flex; align-items: center; gap: 10px; border-top: 1px solid var(--line); padding: 11px 16px; font-size: 13px; color: var(--text-2); }
+  .hero-next { position: relative; background: var(--surface); display: flex; align-items: center; gap: 10px; border-top: 1px solid var(--line); padding: 11px 16px; font-size: 13px; color: var(--text-2); }
   .hero-next em { font-style: normal; font-size: 11px; font-weight: 600; color: var(--text-3); flex: none; }
   .hero-next b { color: var(--text); font-weight: 600; flex: none; }
   .hero-next .at { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
@@ -244,7 +251,8 @@
   footer { text-align: center; font-size: 12px; color: var(--text-3); padding: 0 0 30px; }
 
   @media (max-width: 420px) {
-    .hero b { font-size: 17px; }
+    .hero-stats b { font-size: 18px; }
+    .eyebrow { letter-spacing: .08em; font-size: 10px; }
     .rank-grid { grid-template-columns: 1fr; }
     .me-rank b { font-size: 42px; }
   }
@@ -252,12 +260,25 @@
 </head>
 <body>
 <header class="wrap head">
-  <div class="brand">
-    <div class="crest" aria-hidden="true">GT</div>
-    <div><h1 id="team">GT FC</h1><p id="intro"></p></div>
-    <select class="period" id="period" aria-label="기간"></select>
+  <div class="club">
+    <svg class="pitch" viewBox="0 0 250 168" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+      <rect x="-20" y="16" width="262" height="210" rx="3"/>
+      <line x1="96" y1="16" x2="96" y2="226"/>
+      <circle cx="96" cy="121" r="40"/>
+      <circle cx="96" cy="121" r="2.6" fill="currentColor"/>
+      <path d="M242 66h-46v110h46M242 96h-16v50h16"/>
+      <path d="M196 98a26 26 0 0 0 0 46"/>
+    </svg>
+    <div class="club-top">
+      <span class="eyebrow" id="eyebrow">FOOTBALL CLUB</span>
+      <select class="period" id="period" aria-label="기간"></select>
+    </div>
+    <div class="brand">
+      <div class="crest" aria-hidden="true">GT</div>
+      <div><h1 id="team">GT FC</h1><div class="chips" id="intro"></div></div>
+    </div>
+    <div id="summary"></div>
   </div>
-  <div class="hero" id="summary"></div>
   <div class="notice" id="notice" hidden></div>
 </header>
 <div class="tabs-bar">
@@ -426,7 +447,22 @@ const VIEW = '<?= view ?>';
   function renderHeader(key) {
     $('team').textContent = cfg['팀명'] || 'GT FC';
     document.title = (cfg['팀명'] || 'GT FC') + ' 기록';
-    $('intro').textContent = cfg['소개'] || '';
+    // 소개 문구("2019년 창단 · 토요일 06:00 수원 …")를 아이콘 칩으로
+    const ICON = {
+      time: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+      place: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>'
+    };
+    const intro = String(cfg['소개'] || '');
+    const est = intro.match(/(\d{4})\s*년?\s*창단/);
+    $('eyebrow').innerHTML = 'FOOTBALL CLUB' + (est ? `<i></i>EST. ${est[1]}` : '');
+    const chips = [];
+    intro.split(/\s*·\s*/).filter(Boolean).forEach(part => {
+      if (/창단/.test(part) && est) return;
+      const t = part.match(/^(.*?\d{1,2}:\d{2}(?:\s*~\s*\d{1,2}:\d{2})?)\s+(.+)$/);
+      if (t) { chips.push(['time', t[1]], ['place', t[2]]); return; }
+      chips.push([/\d{1,2}:\d{2}/.test(part) ? 'time' : '', part]);
+    });
+    $('intro').innerHTML = chips.map(([k, v]) => `<span>${ICON[k] || ''}${esc(v)}</span>`).join('');
     if (cfg['공지']) { $('notice').hidden = false; $('notice').textContent = cfg['공지']; }
     const diff = S.gf - S.ga;
     const stats = [
