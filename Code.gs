@@ -10,6 +10,7 @@
  *  - 회원: 등번호 | 이름 | 포지션 | 역할 | 상태 | 비고   (상태: 활동 / 휴면 / 탈퇴, 역할: 운영진 직함)
  *  - 회칙: 구분 | 내용                           (한 줄 = 조항 하나, 구분이 같은 줄끼리 묶어서 표시)
  *  - 설정: 항목 | 값
+ *  - 회비: 연도 | 이름 | 구분 | 납부 | 비고   (구분: 연납/월납, 납부: 연납은 '완료', 월납은 마지막으로 낸 달 숫자 예: 3)
  *
  * 화면 디자인: 드라이브 폴더(VIEW_FOLDER_ID)의 최신 'gtfc-view.html' 파일을 씁니다.
  * Claude가 그 폴더에 새 파일만 올리면 재배포 없이 디자인이 바뀝니다(최대 1분 뒤 반영).
@@ -19,7 +20,7 @@
  */
 
 const TZ = 'Asia/Seoul';
-const TAB = { MATCH: '경기', REC: '기록', MEM: '회원', RULE: '회칙', CFG: '설정' };
+const TAB = { MATCH: '경기', REC: '기록', MEM: '회원', RULE: '회칙', CFG: '설정', DUES: '회비' };
 const VIEW_FOLDER_ID = '1uRBiAJcviO_N1L4-i5TW1D0jUmOWC279';
 const VIEW_FILE = 'gtfc-view.html';
 
@@ -76,6 +77,9 @@ function loadData_() {
     rules: readTable_(ss, TAB.RULE).map(function (r) {
       return { sec: r['구분'], text: r['내용'] };
     }).filter(function (r) { return r.text; }),
+    dues: readTable_(ss, TAB.DUES).map(function (r) {
+      return { year: r['연도'], name: r['이름'], type: r['구분'] || '', paid: r['납부'] || '' };
+    }).filter(function (r) { return r.name; }),
     updated: Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm')
   };
 }
@@ -145,7 +149,8 @@ function setup() {
     [TAB.REC, ['날짜', '이름', '출석', '골', '어시', '비고']],
     [TAB.MEM, ['등번호', '이름', '포지션', '역할', '상태', '비고']],
     [TAB.RULE, ['구분', '내용']],
-    [TAB.CFG, ['항목', '값']]
+    [TAB.CFG, ['항목', '값']],
+    [TAB.DUES, ['연도', '이름', '구분', '납부', '비고']]
   ];
   defs.forEach(function (d) {
     let sh = ss.getSheetByName(d[0]);

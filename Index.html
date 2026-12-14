@@ -20,12 +20,15 @@
     --accent: #257de0;
     --accent-soft: #e8f2fd;
     --me: #257de0;
-    --leader: #f47230;
     --bar: #d5dce5;
     --win: #257de0;
     --lose: #ec4647;
     --draw: #8b95a1;
-    --hero: linear-gradient(135deg, #e9f3ff 0%, #f1fbf6 100%);
+    --hero: #f6f7f9;
+    --ink: #191f28; --ink-fg: #ffffff;
+    --club-bg: linear-gradient(160deg, #e3ecfa 0%, #f1f5fc 45%, #ffffff 82%);
+    --chip-bg: rgba(255, 255, 255, .72);
+    --pitch: #2d5a96;
     --shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 4px 16px rgba(16, 24, 40, .04);
     --tip-bg: #191f28; --tip-fg: #ffffff;
   }
@@ -43,12 +46,15 @@
       --accent: #338ced;
       --accent-soft: rgba(51, 140, 237, .16);
       --me: #338ced;
-      --leader: #e76624;
       --bar: #3a414c;
       --win: #338ced;
       --lose: #eb6263;
       --draw: #7d8794;
-      --hero: linear-gradient(135deg, #16243a 0%, #15261f 100%);
+      --hero: #22262c;
+      --ink: #eef0f3; --ink-fg: #101215;
+      --club-bg: linear-gradient(160deg, #1d2738 0%, #1c2029 45%, #1b1e23 80%);
+      --chip-bg: rgba(255, 255, 255, .06);
+      --pitch: #9db8e0;
       --shadow: none;
       --tip-bg: #eef0f3; --tip-fg: #101215;
     }
@@ -64,22 +70,42 @@
   button, select { font: inherit; color: inherit; }
 
   /* 헤더 */
-  .head { padding-top: 22px; }
-  .brand { display: flex; align-items: center; gap: 12px; }
-  .crest { width: 42px; height: 42px; border-radius: 14px; background: linear-gradient(135deg, #257de0, #00b894); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 15px; flex: none; }
+  .head { padding-top: 16px; }
+  /* 팀 카드: 브랜드 + 요약 통계 + 다음 경기 */
+  .club { position: relative; overflow: hidden; background: var(--club-bg); border: 1px solid var(--line); border-radius: 22px; margin-bottom: 12px; box-shadow: var(--shadow); }
+  .pitch { position: absolute; top: -10px; right: -18px; width: 250px; height: 168px; color: var(--pitch); opacity: .13; pointer-events: none; -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 45%); mask-image: linear-gradient(to right, transparent 0%, #000 45%); }
+  .club-top { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px 0 18px; }
+  .eyebrow { font-size: 10.5px; font-weight: 700; letter-spacing: .14em; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .eyebrow i { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: var(--text-3); margin: 0 7px 2px; opacity: .6; }
+  .brand { position: relative; display: flex; align-items: center; gap: 14px; padding: 12px 18px 16px; }
+  /* 헤더 엠블럼 자리: 팀 유니폼 앞면 이미지 */
+  .kit { width: 66px; height: 66px; flex: none; margin: -4px -2px -4px -4px; filter: drop-shadow(0 4px 8px rgba(40, 50, 10, .16)); }
   .brand > div { min-width: 0; }
-  .brand h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.03em; }
-  .brand p { margin: 0; font-size: 12px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .period { margin-left: auto; flex: none; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 7px 12px; font-size: 13px; font-weight: 600; box-shadow: var(--shadow); }
-  .hero { background: var(--hero); border-radius: 22px; padding: 18px 8px; margin: 18px 0 12px; display: grid; grid-template-columns: repeat(4, 1fr); }
-  .hero div { text-align: center; position: relative; }
-  .hero div + div::before { content: ""; position: absolute; left: 0; top: 20%; height: 60%; border-left: 1px solid var(--line); }
-  .hero b { display: block; font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
-  .hero span { font-size: 12px; color: var(--text-2); }
+  .brand h1 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.2; }
+  .chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+  .chips span { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 500; color: var(--text-2); background: var(--chip-bg); border: 1px solid var(--line); border-radius: 999px; padding: 3px 9px 3px 7px; white-space: nowrap; }
+  .chips svg { width: 12px; height: 12px; flex: none; color: var(--text-3); }
+  .period { flex: none; background: var(--chip-bg); border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; font-size: 12.5px; font-weight: 600; }
+  .hero-sched { position: relative; border-top: 1px solid var(--line); padding: 10px 16px 6px 18px; }
+  .hs-head { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 700; letter-spacing: .02em; color: var(--text-3); margin-bottom: 2px; min-height: 20px; }
+  .hs-head button { border: 0; background: none; padding: 2px 0; font-size: 11.5px; font-weight: 600; color: var(--text-2); cursor: pointer; }
+  .hero-sched ul { list-style: none; margin: 0; padding: 0; }
+  .hero-sched li { display: flex; align-items: center; gap: 10px; padding: 8px 0; font-size: 13px; color: var(--text-2); }
+  .hero-sched li + li { border-top: 1px solid var(--grid); }
+  .hero-sched .d { flex: none; width: 56px; white-space: nowrap; }
+  .hero-sched .d b { font-size: 15px; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+  .hero-sched .wd { font-size: 11px; color: var(--text-3); margin-left: 3px; }
+  .hero-sched .t { flex: none; width: 38px; font-variant-numeric: tabular-nums; color: var(--text); font-weight: 500; }
+  .hero-sched .at { flex: 1; min-width: 0; line-height: 1.4; }
+  .hero-sched .at span, .hero-sched .at i { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hero-sched .at i { font-style: normal; font-size: 12px; color: var(--text-3); }
+  .hero-sched .dday { min-width: 46px; text-align: center; }
+  .hero-sched li.tbd .at { color: var(--text-3); }
+  .dday { margin-left: auto; flex: none; font-size: 11px; font-weight: 700; color: var(--text); background: var(--surface-2); border-radius: 999px; padding: 3px 9px; font-variant-numeric: tabular-nums; }
   .notice { background: var(--accent-soft); color: var(--text); font-size: 13px; padding: 10px 14px; border-radius: 14px; margin-bottom: 12px; }
   .tabs-bar { position: sticky; top: 0; z-index: 20; background: var(--bg); padding: 8px 0; }
-  .tabs { display: flex; gap: 4px; background: var(--surface-2); border-radius: 14px; padding: 4px; }
-  .tabs button { flex: 1; background: none; border: 0; color: var(--text-3); padding: 9px 0; font-size: 14px; font-weight: 600; border-radius: 10px; cursor: pointer; transition: background .15s, color .15s; }
+  .tabs { display: flex; gap: 2px; background: var(--surface-2); border-radius: 14px; padding: 4px; }
+  .tabs button { flex: 1 1 auto; min-width: 44px; white-space: nowrap; background: none; border: 0; color: var(--text-3); padding: 9px 6px; font-size: 14px; letter-spacing: -0.03em; font-weight: 600; border-radius: 10px; cursor: pointer; transition: background .15s, color .15s; }
   .tabs button.on { background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
 
   main { padding: 6px 0 30px; }
@@ -95,9 +121,9 @@
   .me-rank { display: flex; align-items: baseline; gap: 8px; }
   .me-rank b { font-size: 48px; font-weight: 800; color: var(--accent); line-height: 1.05; font-variant-numeric: tabular-nums; letter-spacing: -0.04em; }
   .me-rank span { color: var(--text-2); font-size: 15px; }
-  .me-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; }
+  .me-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
   .me-stats div { background: var(--surface-2); border-radius: 14px; padding: 12px 6px; text-align: center; }
-  .me-stats b { display: block; font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .me-stats b { display: block; font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
   .me-stats span { font-size: 12px; color: var(--text-2); }
   .me-msg { margin: 14px 0 0; font-size: 14px; color: var(--text-2); }
   .me-msg strong { color: var(--accent); }
@@ -116,14 +142,6 @@
   .bar-val { font-size: 13px; color: var(--text-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .bar-row.me .bar-val { color: var(--text); font-weight: 700; }
 
-  /* 누적 추이 */
-  .legend { display: flex; gap: 14px; font-size: 12px; color: var(--text-2); margin-bottom: 6px; flex-wrap: wrap; }
-  .legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 5px; }
-  .legend i.avg { background: repeating-linear-gradient(90deg, var(--text-3) 0 4px, transparent 4px 7px); }
-  #trend { position: relative; }
-  #trend svg { display: block; width: 100%; overflow: visible; }
-  #trend text { font-family: inherit; }
-
   /* 툴팁 */
   #tip { position: fixed; pointer-events: none; background: var(--tip-bg); color: var(--tip-fg); font-size: 12px; padding: 8px 10px; border-radius: 10px; opacity: 0; transition: opacity .1s; z-index: 50; white-space: nowrap; line-height: 1.5; }
   #tip.on { opacity: 1; }
@@ -139,8 +157,24 @@
   .rank-list .n { flex: 1; }
   .rank-list .v { font-weight: 700; font-variant-numeric: tabular-nums; }
   .rank-list li.mine .n { color: var(--accent); font-weight: 700; }
+  .bar-gap { height: 1px; background: var(--grid); margin: 6px 6px; }
 
   /* 경기 */
+  .sec-label { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; font-weight: 700; color: var(--text-2); margin: 8px 4px 8px; }
+  .sec-label span { font-size: 12px; font-weight: 500; color: var(--text-3); }
+  .sec-label + .card { margin-top: 0; }
+  .up { display: grid; grid-template-columns: 52px 1fr auto; align-items: center; gap: 14px; padding: 16px 18px; }
+  .up-date { text-align: center; border-right: 1px solid var(--line); padding-right: 12px; }
+  .up-date span { display: block; font-size: 11px; color: var(--text-3); font-weight: 600; }
+  .up-date b { display: block; font-size: 22px; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
+  .up-main { min-width: 0; }
+  .up-main .opp { font-size: 16px; font-weight: 700; }
+  .up-main .place { font-size: 12px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .up-main .note { font-size: 12px; color: var(--text-2); margin-top: 2px; }
+  .up.first .dday { background: var(--ink); color: var(--ink-fg); }
+  .up.tbd { border: 1px dashed var(--line); box-shadow: none; background: transparent; }
+  .up.tbd .opp { color: var(--text-2); }
+  .dday.tbd { background: transparent; border: 1px dashed var(--text-3); color: var(--text-2); }
   .match { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; }
   .match .date { font-size: 13px; color: var(--text-2); }
   .match .opp { font-size: 18px; font-weight: 700; }
@@ -164,11 +198,14 @@
   td.name { text-align: left; font-weight: 600; white-space: nowrap; }
   tr.mine td { background: var(--accent-soft); }
   th:nth-child(2) { text-align: left; }
+  .tbl-more { display: block; width: 100%; margin-top: 10px; padding: 11px; border: 0; border-radius: 12px; background: var(--surface-2); color: var(--text-2); font-size: 13px; font-weight: 600; cursor: pointer; }
 
   /* 홈 대시보드 (카톡 공유 이미지와 같은 화면) */
   .dash { background: var(--surface); border-radius: 24px; padding: 22px 20px 18px; box-shadow: var(--shadow); }
   .dash-top { display: flex; align-items: center; gap: 10px; }
-  .dash-top .crest { width: 34px; height: 34px; border-radius: 11px; font-size: 12px; }
+  .dash-top .kit-sm { width: 40px; height: 40px; flex: none; margin: -3px -2px -3px -4px; filter: drop-shadow(0 2px 4px rgba(40, 50, 10, .14)); }
+  .dash h3 .ttl { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: var(--text); }
+  .dash h3 .ttl svg { width: 15px; height: 15px; color: var(--text-3); flex: none; }
   .dash-top b { display: block; font-size: 16px; font-weight: 800; }
   .dash-top span { display: block; font-size: 12px; color: var(--text-3); }
   .dm { background: var(--hero); border-radius: 18px; padding: 16px 14px 14px; margin: 16px 0 14px; text-align: center; }
@@ -200,35 +237,59 @@
   .dash-foot { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--grid); font-size: 11px; color: var(--text-3); display: flex; justify-content: space-between; gap: 8px; }
   .go { display: block; width: 100%; margin: 12px 0; padding: 14px; border: 0; border-radius: 16px; background: var(--accent); color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; }
 
-  /* 팀 */
+  /* 회원·회칙 */
   .staff { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
   .staff div { background: var(--surface-2); border-radius: 14px; padding: 12px 14px; }
   .staff span { display: block; font-size: 12px; color: var(--text-3); }
   .staff b { font-size: 16px; }
-  .roster { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+  .roster { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 8px; }
   .roster div { background: var(--surface-2); border-radius: 14px; padding: 10px 6px; text-align: center; }
   .roster .no { display: block; font-size: 20px; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; line-height: 1.2; }
   .roster b { font-size: 14px; font-weight: 600; }
   .roster span.pos { display: block; font-size: 11px; color: var(--text-3); min-height: 15px; }
+  .roster .due { display: block; margin-top: 7px; padding-top: 7px; border-top: 1px solid var(--line); font-size: 11px; color: var(--text-2); line-height: 1.35; }
+  .roster .due em { font-style: normal; font-size: 10px; font-weight: 700; color: var(--text-3); margin-right: 4px; }
+  .roster .due b { font-size: 11.5px; font-weight: 700; color: var(--text); }
+  .roster .due.none b { color: var(--text-3); font-weight: 600; }
+  .months { display: flex; justify-content: center; gap: 2px; margin-top: 5px; }
+  .months i { width: 5px; height: 5px; border-radius: 50%; background: var(--line); }
+  .months i.on { background: var(--text-2); }
+  .months i.now { box-shadow: 0 0 0 1.5px var(--text-3); }
+  .due-sum { display: flex; flex-wrap: wrap; gap: 6px; margin: -6px 0 14px; }
+  .due-sum span { font-size: 12px; color: var(--text-2); background: var(--surface-2); border-radius: 999px; padding: 4px 10px; }
+  .due-sum b { color: var(--text); font-weight: 700; }
   #rules details { border-bottom: 1px solid var(--grid); }
   #rules details:last-child { border-bottom: 0; }
   #rules summary { list-style: none; cursor: pointer; padding: 13px 0; font-weight: 700; font-size: 15px; display: flex; justify-content: space-between; }
   #rules summary::-webkit-details-marker { display: none; }
   #rules summary::after { content: "+"; color: var(--text-3); font-weight: 400; }
   #rules details[open] summary::after { content: "−"; }
-  #rules ol { margin: 0 0 14px; padding-left: 20px; font-size: 14px; color: var(--text-2); }
-  #rules li { margin-bottom: 6px; }
+  #rules ol { margin: 0 0 14px; padding-left: 0; list-style: none; font-size: 14px; line-height: 1.6; color: var(--text-2); }
+  #rules li { margin-bottom: 12px; white-space: pre-line; }
+  #rules li b { color: var(--text); font-weight: 700; }
+
+  /* 회비 계좌 */
+  .bank { display: flex; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 10px 12px 10px 14px; margin: 12px 0 10px; }
+  .bank-ico { width: 32px; height: 32px; border-radius: 10px; background: var(--surface-2); display: grid; place-items: center; flex: none; color: var(--text-2); }
+  .bank-ico svg { width: 18px; height: 18px; }
+  .bank-info { flex: 1; min-width: 0; }
+  .bank-info span { display: block; font-size: 11.5px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bank-info b { display: block; font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; white-space: nowrap; line-height: 1.3; }
+  .copy { flex: none; border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 999px; padding: 7px 13px; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .copy.done { background: var(--ink); color: var(--ink-fg); border-color: var(--ink); }
 
   /* 카톡 공유용 한 장 (?view=card) */
   body.card-mode { background: var(--bg); }
-  body.card-mode .head, body.card-mode .tabs-bar, body.card-mode footer, body.card-mode .go { display: none; }
+  body.card-mode .head, body.card-mode .tabs-bar, body.card-mode footer, body.card-mode .go, body.card-mode .bank { display: none !important; }
   body.card-mode main { padding: 14px 0; }
   body.card-mode .wrap { max-width: 420px; padding: 0 14px; }
 
   footer { text-align: center; font-size: 12px; color: var(--text-3); padding: 0 0 30px; }
 
+  @media (max-width: 380px) { .tabs button { font-size: 13px; padding: 9px 4px; } }
+  @media (max-width: 350px) { .bank-ico { display: none; } }
   @media (max-width: 420px) {
-    .hero b { font-size: 17px; }
+    .eyebrow { letter-spacing: .08em; font-size: 10px; }
     .rank-grid { grid-template-columns: 1fr; }
     .me-rank b { font-size: 42px; }
   }
@@ -236,49 +297,49 @@
 </head>
 <body>
 <header class="wrap head">
-  <div class="brand">
-    <div class="crest">GT</div>
-    <div><h1 id="team">GT FC</h1><p id="intro"></p></div>
-    <select class="period" id="period" aria-label="기간"></select>
+  <div class="club">
+    <svg class="pitch" viewBox="0 0 250 168" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+      <rect x="-20" y="16" width="262" height="210" rx="3"/>
+      <line x1="96" y1="16" x2="96" y2="226"/>
+      <circle cx="96" cy="121" r="40"/>
+      <circle cx="96" cy="121" r="2.6" fill="currentColor"/>
+      <path d="M242 66h-46v110h46M242 96h-16v50h16"/>
+      <path d="M196 98a26 26 0 0 0 0 46"/>
+    </svg>
+    <div class="club-top">
+      <span class="eyebrow" id="eyebrow">FOOTBALL CLUB</span>
+      <select class="period" id="period" aria-label="기간"></select>
+    </div>
+    <div class="brand">
+      <img class="kit" alt="GT FC 유니폼" src="data:image/webp;base64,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">
+      <div><h1 id="team">GT FC</h1><div class="chips" id="intro"></div></div>
+    </div>
+    <div id="summary"></div>
   </div>
-  <div class="hero" id="summary"></div>
   <div class="notice" id="notice" hidden></div>
 </header>
 <div class="tabs-bar">
   <nav class="wrap"><div class="tabs" id="tabs">
     <button data-t="home" class="on">홈</button>
-    <button data-t="att">출석</button>
-    <button data-t="rec">기록</button>
-    <button data-t="games">경기</button>
-    <button data-t="team">팀</button>
+    <button data-t="rec">개인기록</button>
+    <button data-t="games">일정·결과</button>
+    <button data-t="members">회원·회비</button>
+    <button data-t="rules">회칙</button>
   </div></nav>
 </div>
 
 <main class="wrap">
   <section class="panel" id="p-home">
     <div class="dash" id="dash"></div>
-    <button class="go" id="go-att">내 출석 순위 보기</button>
+    <button class="go" id="go-rec">내 기록·전체 순위 보기</button>
+    <div class="bank" id="bank" hidden></div>
   </section>
 
-  <section class="panel" id="p-att" hidden>
+  <section class="panel" id="p-rec" hidden>
     <div class="card">
       <label class="me-pick">내 이름 <select id="me"></select></label>
       <div id="mecard"></div>
     </div>
-    <div class="card">
-      <h2>출석 순위</h2>
-      <p class="sub" id="att-sub"></p>
-      <div class="bars" id="bars"></div>
-    </div>
-    <div class="card">
-      <h2>누적 출석 추이</h2>
-      <p class="sub">경기마다 쌓인 출석 횟수</p>
-      <div class="legend" id="legend"></div>
-      <div id="trend"></div>
-    </div>
-  </section>
-
-  <section class="panel" id="p-rec" hidden>
     <div class="rank-grid">
       <div class="card"><h2>득점</h2><p class="sub">골 수</p><ul class="rank-list" id="r-goal"></ul></div>
       <div class="card"><h2>도움</h2><p class="sub">어시스트 수</p><ul class="rank-list" id="r-assist"></ul></div>
@@ -288,17 +349,29 @@
       <h2>개인 기록표</h2>
       <p class="sub">머리글을 누르면 정렬됩니다. 용병은 제외.</p>
       <div class="tbl-wrap"><table id="tbl"></table></div>
+      <button class="tbl-more" id="tbl-more" hidden></button>
+    </div>
+    <div class="card">
+      <h2>출석 TOP 10</h2>
+      <p class="sub" id="att-sub"></p>
+      <div class="bars" id="bars"></div>
     </div>
   </section>
 
   <section class="panel" id="p-games" hidden>
+    <div class="sec-label">다가오는 경기<span id="up-sub"></span></div>
+    <div id="upcoming"></div>
+    <div class="sec-label" style="margin-top:20px">지난 경기 결과<span id="past-sub"></span></div>
     <div id="games"></div>
   </section>
 
-  <section class="panel" id="p-team" hidden>
+  <section class="panel" id="p-members" hidden>
     <div class="card"><h2>운영진</h2><p class="sub" id="staff-sub"></p><div class="staff" id="staff"></div></div>
-    <div class="card"><h2>회원 명부</h2><p class="sub" id="roster-sub"></p><div class="roster" id="roster"></div></div>
-    <div class="card"><h2 id="rules-title">회칙</h2><p class="sub">항목을 누르면 펼쳐집니다.</p><div id="rules"></div></div>
+    <div class="card"><h2>회원 명부</h2><p class="sub" id="roster-sub"></p><div class="due-sum" id="due-sum" hidden></div><div class="roster" id="roster"></div></div>
+  </section>
+
+  <section class="panel" id="p-rules" hidden>
+    <div class="card"><h2 id="rules-title">회칙</h2><p class="sub">장을 누르면 펼쳐집니다.</p><div id="rules"></div></div>
   </section>
 </main>
 
@@ -327,8 +400,29 @@ const VIEW = '<?= view ?>';
   const allMatches = (DATA.matches || []).slice().sort((a, b) => a.date.localeCompare(b.date));
   const allRecs = DATA.records || [];
 
-  // ---------- 기간 ----------
+  // ---------- 지난 경기 / 다가오는 경기 ----------
+  const pad = n => ('0' + n).slice(-2);
   const today = new Date();
+  const todayStr = `${today.getFullYear()}-${pad(today.getMonth() + 1)}-${pad(today.getDate())}`;
+  const hasScore = m => m.gf !== '' && m.ga !== '' && !isNaN(Number(m.gf)) && !isNaN(Number(m.ga));
+  const recDates = new Set(allRecs.map(r => r.date));
+  // 결과·기록이 없고 오늘 이후인 경기 = 일정. 나머지는 지난 경기(결과 미입력이면 '결과 대기')
+  const isUpcoming = m => !hasScore(m) && !recDates.has(m.date) && m.date >= todayStr;
+  const playedAll = allMatches.filter(m => !isUpcoming(m));
+  const upcoming = allMatches.filter(isUpcoming);
+  const dDay = d => {
+    const [y, m, dd] = d.split('-').map(Number);
+    const n = Math.round((new Date(y, m - 1, dd) - new Date(today.getFullYear(), today.getMonth(), today.getDate())) / 864e5);
+    return n === 0 ? '오늘' : `D-${n}`;
+  };
+  // 바로 다음 정기 운동일(오늘이 토요일이면 오늘). 그날까지 확정된 경기가 없으면 '미정', 1월이면 휴식기
+  const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const nextSat = (() => { const d = new Date(today.getFullYear(), today.getMonth(), today.getDate()); d.setDate(d.getDate() + (6 - d.getDay() + 7) % 7); return ymd(d); })();
+  const NEXT = upcoming.length && upcoming[0].date <= nextSat
+    ? { m: upcoming[0] }
+    : { date: nextSat, rest: nextSat.slice(5, 7) === '01' };
+
+  // ---------- 기간 ----------
   const thisYear = today.getFullYear();
   const years = [...new Set(allMatches.map(m => +m.date.slice(0, 4)).concat([thisYear]))].sort((a, b) => b - a);
   const opts = [];
@@ -342,7 +436,7 @@ const VIEW = '<?= view ?>';
     return h === 'ALL' || (h === 'H1' ? mo <= 6 : mo >= 7);
   }
   function defaultPeriod() {
-    const latest = allMatches.length ? allMatches[allMatches.length - 1].date : null;
+    const latest = playedAll.length ? playedAll[playedAll.length - 1].date : null;
     const y = latest ? latest.slice(0, 4) : String(thisYear);
     const h = latest ? (+latest.slice(5, 7) <= 6 ? 'H1' : 'H2') : (today.getMonth() < 6 ? 'H1' : 'H2');
     return `${y}-${h}`;
@@ -350,7 +444,7 @@ const VIEW = '<?= view ?>';
 
   // ---------- 집계 ----------
   function compute(key) {
-    const matches = allMatches.filter(m => inPeriod(m.date, key));
+    const matches = playedAll.filter(m => inPeriod(m.date, key));
     const dates = new Set(matches.map(m => m.date));
     const recs = allRecs.filter(r => dates.has(r.date));
     const st = {};
@@ -397,15 +491,37 @@ const VIEW = '<?= view ?>';
   function renderHeader(key) {
     $('team').textContent = cfg['팀명'] || 'GT FC';
     document.title = (cfg['팀명'] || 'GT FC') + ' 기록';
-    $('intro').textContent = cfg['소개'] || '';
+    // 소개 문구("2019년 창단 · 토요일 06:00 수원 …")를 아이콘 칩으로
+    const ICON = {
+      time: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+      place: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>'
+    };
+    const intro = String(cfg['소개'] || '');
+    const est = intro.match(/(\d{4})\s*년?\s*창단/);
+    $('eyebrow').innerHTML = 'FOOTBALL CLUB' + (est ? `<i></i>EST. ${est[1]}` : '');
+    const chips = [];
+    intro.split(/\s*·\s*/).filter(Boolean).forEach(part => {
+      if (/창단/.test(part) && est) return;
+      const t = part.match(/^(.*?\d{1,2}:\d{2}(?:\s*~\s*\d{1,2}:\d{2})?)\s+(.+)$/);
+      if (t) { chips.push(['time', t[1]], ['place', t[2]]); return; }
+      chips.push([/\d{1,2}:\d{2}/.test(part) ? 'time' : '', part]);
+    });
+    $('intro').innerHTML = chips.map(([k, v]) => `<span>${ICON[k] || ''}${esc(v)}</span>`).join('');
     if (cfg['공지']) { $('notice').hidden = false; $('notice').textContent = cfg['공지']; }
-    const diff = S.gf - S.ga;
-    $('summary').innerHTML = [
-      [S.matches.length, '경기'],
-      [`${S.w}-${S.d}-${S.l}`, '승-무-패'],
-      [`${S.gf}:${S.ga}`, '득실'],
-      [(diff > 0 ? '+' : '') + diff, '득실차']
-    ].map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join('');
+    // 다음 일정 최대 3줄: 바로 다음 토요일이 미확정이면 '일정 미정' 줄을 맨 앞에
+    const rows = [];
+    if (!NEXT.m) rows.push({ date: NEXT.date, tbd: true });
+    upcoming.forEach(m => rows.push({ date: m.date, m }));
+    const line = r => {
+      const [, mo, dd] = r.date.split('-').map(Number);
+      const wd = WD[new Date(+r.date.slice(0, 4), mo - 1, dd).getDay()];
+      const day = `<b>${mo}.${dd}</b><span class="wd">${wd}</span>`;
+      if (r.tbd) return `<li class="tbd"><span class="d">${day}</span><span class="t"></span><span class="at">${NEXT.rest ? '1월 휴식기' : '일정 미정'}</span><span class="dday tbd">${NEXT.rest ? '휴식' : '미정'}</span></li>`;
+      const m = r.m;
+      return `<li><span class="d">${day}</span><span class="t">${esc(String(m.time || '').split('~')[0])}</span><span class="at"><span>${esc(m.place || '장소 미정')}</span>${m.opp ? `<i>vs ${esc(m.opp)}</i>` : ''}</span><span class="dday">${dDay(m.date)}</span></li>`;
+    };
+    $('summary').innerHTML = `<div class="hero-sched"><div class="hs-head">다음 일정${rows.length > 3 ? `<button type="button" id="hs-more">전체 ${upcoming.length}경기 보기</button>` : ''}</div><ul>${rows.slice(0, 3).map(line).join('')}</ul></div>`;
+    const more = $('hs-more'); if (more) more.addEventListener('click', () => openTab('games'));
   }
 
   function renderMe() {
@@ -413,23 +529,22 @@ const VIEW = '<?= view ?>';
     $('me').innerHTML = `<option value="">선택하세요</option>` + names.map(n => `<option ${n === ME ? 'selected' : ''}>${esc(n)}</option>`).join('');
     const box = $('mecard');
     if (!S.matches.length) { box.innerHTML = `<div class="empty">이 기간에 기록된 경기가 없습니다.</div>`; return; }
-    if (!ME || !memberSet.has(ME)) { box.innerHTML = `<p class="me-msg">이름을 고르면 내 출석 순위와 1위까지 남은 횟수를 보여 드립니다.</p>`; return; }
+    if (!ME || !memberSet.has(ME)) { box.innerHTML = `<p class="me-msg" style="margin:0">이름을 고르면 내 출석 순위와 골·도움, 1위까지 남은 횟수를 보여 드립니다.</p>`; return; }
     const r = ranked(S.list, 'att');
     const me = r.find(s => s.name === ME);
     const top = r[0].att;
     const above = r.filter(s => s.att > me.att).map(s => s.att);
     const next = above.length ? Math.min(...above) : null;
-    const rate = Math.round((me.att / S.matches.length) * 100);
     const tied = r.filter(s => s.att === me.att).length;
     let msg;
-    if (me.rank === 1) msg = tied > 1 ? `공동 1위입니다. 한 번만 더 나오면 단독 1위!` : `현재 출석 1위입니다. 2위와 <strong>${me.att - (r.find(s => s.att < me.att) || { att: me.att }).att}회</strong> 차이.`;
-    else msg = `바로 위 순위까지 <strong>${next - me.att}회</strong>, 1위까지 <strong>${top - me.att}회</strong> 남았습니다.`;
+    if (me.rank === 1) msg = tied > 1 ? `출석 공동 1위입니다. 한 번만 더 나오면 단독 1위!` : `출석 1위입니다. 2위와 <strong>${me.att - (r.find(s => s.att < me.att) || { att: me.att }).att}회</strong> 차이.`;
+    else msg = `바로 위 순위까지 <strong>${next - me.att}회</strong>, 출석 1위까지 <strong>${top - me.att}회</strong> 남았습니다.`;
     box.innerHTML = `
-      <div class="me-rank"><b>${me.rank}위</b><span>/ ${r.length}명${tied > 1 ? ` · 공동 ${tied}명` : ''}</span></div>
       <div class="me-stats">
-        <div><b>${me.att}회</b><span>출석</span></div>
-        <div><b>${rate}%</b><span>출석률</span></div>
-        <div><b>${top - me.att}회</b><span>1위와 차이</span></div>
+        <div><b>${me.rank}위</b><span>출석 순위</span></div>
+        <div><b>${me.att}회</b><span>출석 ${Math.round((me.att / S.matches.length) * 100)}%</span></div>
+        <div><b>${me.goal}</b><span>골</span></div>
+        <div><b>${me.assist}</b><span>도움</span></div>
       </div>
       <p class="me-msg">${msg}</p>`;
   }
@@ -438,85 +553,31 @@ const VIEW = '<?= view ?>';
     const label = $('period').selectedOptions[0].textContent;
     $('att-sub').textContent = `${label} · 총 ${S.matches.length}경기 · 동률은 같은 순위`;
     if (!S.matches.length) { $('bars').innerHTML = `<div class="empty">기록이 없습니다.</div>`; return; }
-    const r = ranked(S.list, 'att');
+    const r = ranked(S.list, 'att').filter(s => s.att > 0);
+    if (!r.length) { $('bars').innerHTML = `<div class="empty">기록이 없습니다.</div>`; return; }
+    const shown = r.filter(s => s.rank <= 10).slice(0, 12);
+    const lastRank = shown[shown.length - 1].rank;
+    const hidden = r.filter(s => s.rank === lastRank).length - shown.filter(s => s.rank === lastRank).length;
+    const mine = ME && !shown.some(s => s.name === ME) ? ranked(S.list, 'att').find(s => s.name === ME) : null;
     const max = Math.max(1, r[0].att);
-    $('bars').innerHTML = r.map(s => `
-      <div class="bar-row ${s.name === ME ? 'me' : ''} ${s.rank <= 3 && s.att > 0 ? 'podium' : ''}" data-n="${esc(s.name)}" data-a="${s.att}" data-r="${s.rank}">
+    const row = s => `
+      <div class="bar-row ${s.name === ME ? 'me' : ''} ${s.rank <= 3 ? 'podium' : ''}" data-n="${esc(s.name)}" data-a="${s.att}" data-r="${s.rank}">
         <span class="bar-rank">${s.rank}</span>
         <span class="bar-name">${esc(s.name)}</span>
-        <span class="bar-track"><span class="bar-fill" style="width:${(s.att / max) * 86}%"></span><span class="bar-val">${s.att}</span></span>
-      </div>`).join('');
-    $('bars').querySelectorAll('.bar-row').forEach(row => {
-      const show = e => {
-        const a = +row.dataset.a, rect = row.getBoundingClientRect();
-        showTip(`<b>${row.dataset.r}위 ${esc(row.dataset.n)}</b><br>출석 ${a}회 · 출석률 ${Math.round((a / S.matches.length) * 100)}%`, rect.left + rect.width / 2, rect.top);
+        <span class="bar-track"><span class="bar-fill" style="width:${(s.att / max) * 82}%"></span><span class="bar-val">${s.att}회</span></span>
+      </div>`;
+    $('bars').innerHTML = shown.map(row).join('')
+      + (hidden > 0 ? `<div class="more">외 ${hidden}명 동률</div>` : '')
+      + (mine ? `<div class="bar-gap"></div>${row(mine)}` : '');
+    $('bars').querySelectorAll('.bar-row').forEach(el => {
+      const show = () => {
+        const a = +el.dataset.a, rect = el.getBoundingClientRect();
+        showTip(`<b>${el.dataset.r}위 ${esc(el.dataset.n)}</b><br>출석 ${a}회 · 출석률 ${Math.round((a / S.matches.length) * 100)}%`, rect.left + rect.width / 2, rect.top);
       };
-      row.addEventListener('mouseenter', show);
-      row.addEventListener('mouseleave', hideTip);
-      row.addEventListener('click', () => { ME = row.dataset.n; store.set('gtfc_me', ME); renderAll(); });
+      el.addEventListener('mouseenter', show);
+      el.addEventListener('mouseleave', hideTip);
+      el.addEventListener('click', () => { ME = el.dataset.n; store.set('gtfc_me', ME); renderAll(); });
     });
-  }
-
-  function renderTrend() {
-    const box = $('trend');
-    const ms = S.matches;
-    if (ms.length < 1) { box.innerHTML = `<div class="empty">기록이 없습니다.</div>`; $('legend').innerHTML = ''; return; }
-    const r = ranked(S.list, 'att');
-    const leader = r[0];
-    const meOk = ME && memberSet.has(ME);
-    const byDate = {};
-    S.recs.forEach(x => { if (memberSet.has(x.name)) (byDate[x.date] = byDate[x.date] || {})[x.name] = ((byDate[x.date] || {})[x.name] || 0) + x.att; });
-    const cum = name => { let c = 0; return ms.map(m => (c += ((byDate[m.date] || {})[name] || 0))); };
-    let tot = 0;
-    const avg = ms.map(m => { tot += Object.values(byDate[m.date] || {}).reduce((a, b) => a + b, 0); return +(tot / members.length).toFixed(1); });
-    const series = [];
-    if (!(meOk && ME === leader.name)) series.push({ key: 'leader', name: `1위 ${leader.name}`, color: 'var(--leader)', data: cum(leader.name) });
-    if (meOk) series.push({ key: 'me', name: ME === leader.name ? `나 (1위)` : '나', color: 'var(--me)', data: cum(ME) });
-    series.push({ key: 'avg', name: '팀 평균', color: 'var(--text-3)', data: avg, dash: true });
-
-    $('legend').innerHTML = series.map(s => `<span><i class="${s.dash ? 'avg' : ''}" style="${s.dash ? '' : 'background:' + s.color}"></i>${esc(s.name)}</span>`).join('');
-
-    const W = box.clientWidth || 340, H = 200, pl = 28, pr = 56, pt = 10, pb = 26;
-    const maxY = Math.max(1, ...series.flatMap(s => s.data));
-    const n = ms.length;
-    const x = i => n === 1 ? pl + (W - pl - pr) / 2 : pl + (i / (n - 1)) * (W - pl - pr);
-    const y = v => pt + (1 - v / maxY) * (H - pt - pb);
-    const step = Math.max(1, Math.ceil(maxY / 4));
-    let g = '';
-    for (let v = 0; v <= maxY; v += step) g += `<line x1="${pl}" x2="${W - pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${pl - 6}" y="${y(v) + 4}" font-size="11" fill="var(--text-3)" text-anchor="end">${v}</text>`;
-    const lbl = [0, n - 1].filter((v, i, a) => a.indexOf(v) === i);
-    lbl.forEach(i => (g += `<text x="${x(i)}" y="${H - 6}" font-size="11" fill="var(--text-3)" text-anchor="${n === 1 ? 'middle' : i === 0 ? 'start' : 'end'}">${fmtDate(ms[i].date)}</text>`));
-
-    // 끝점 라벨이 겹치지 않게 세로 위치 조정
-    const ends = series.map(s => ({ s, y: y(s.data[n - 1]) })).sort((a, b) => a.y - b.y);
-    for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 14) ends[i].y = ends[i - 1].y + 14;
-
-    let lines = '';
-    series.forEach(s => {
-      const pts = s.data.map((v, i) => `${x(i)},${y(v)}`).join(' ');
-      lines += n > 1
-        ? `<polyline points="${pts}" fill="none" stroke="${s.color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" ${s.dash ? 'stroke-dasharray="4 3"' : ''}/>`
-        : '';
-      lines += `<circle cx="${x(n - 1)}" cy="${y(s.data[n - 1])}" r="4" fill="${s.color}" stroke="var(--surface)" stroke-width="2"/>`;
-    });
-    ends.forEach(e => (lines += `<text x="${x(n - 1) + 8}" y="${e.y + 4}" font-size="12" font-weight="700" fill="var(--text)">${e.s.data[n - 1]}<tspan font-weight="400" fill="var(--text-2)"> ${esc(e.s.key === 'avg' ? '평균' : e.s.key === 'me' ? '나' : '1위')}</tspan></text>`));
-
-    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="누적 출석 추이">${g}${lines}<line id="xh" y1="${pt}" y2="${H - pb}" stroke="var(--text-3)" stroke-width="1" opacity="0"/><rect x="${pl}" y="0" width="${W - pl - pr}" height="${H}" fill="transparent" id="hit"/></svg>`;
-    const svg = box.querySelector('svg'), xh = box.querySelector('#xh');
-    const move = e => {
-      const pt0 = e.touches ? e.touches[0] : e;
-      const rect = svg.getBoundingClientRect();
-      const px = (pt0.clientX - rect.left) * (W / rect.width);
-      const i = n === 1 ? 0 : Math.max(0, Math.min(n - 1, Math.round(((px - pl) / (W - pl - pr)) * (n - 1))));
-      xh.setAttribute('x1', x(i)); xh.setAttribute('x2', x(i)); xh.setAttribute('opacity', 1);
-      const m = ms[i];
-      showTip(`<b>${fmtDate(m.date)} vs ${esc(m.opp || '')}</b><br>` + series.map(s => `<i style="background:${s.color}"></i>${esc(s.name)} ${s.data[i]}회`).join('<br>'),
-        rect.left + x(i) * (rect.width / W), rect.top + 10);
-    };
-    const leave = () => { xh.setAttribute('opacity', 0); hideTip(); };
-    const hit = box.querySelector('#hit');
-    hit.addEventListener('mousemove', move); hit.addEventListener('mouseleave', leave);
-    hit.addEventListener('touchstart', move, { passive: true }); hit.addEventListener('touchmove', move, { passive: true }); hit.addEventListener('touchend', leave);
   }
 
   function renderPoints() {
@@ -529,29 +590,59 @@ const VIEW = '<?= view ?>';
     draw('r-goal', 'goal', '골'); draw('r-assist', 'assist', '개'); draw('r-point', 'point', 'P');
   }
 
+  let pastAll = false;
   function renderGames() {
+    $('up-sub').textContent = upcoming.length ? `확정 ${upcoming.length}경기` : '';
+    const tbdCard = NEXT.m ? '' : (() => {
+      const [y, mo, dd] = NEXT.date.split('-').map(Number);
+      return `<div class="card up tbd">
+          <div class="up-date"><span>${mo}월</span><b>${dd}</b><span>${WD[new Date(y, mo - 1, dd).getDay()]}요일</span></div>
+          <div class="up-main"><div class="opp">${NEXT.rest ? '휴식기' : '일정 미정'}</div><div class="place">${NEXT.rest ? '1월은 정기 운동을 쉽니다' : '확정되면 여기에 표시됩니다'}</div></div>
+          <span class="dday tbd">${NEXT.rest ? '휴식' : '미정'}</span>
+        </div>`;
+    })();
+    $('upcoming').innerHTML = tbdCard + (upcoming.length
+      ? upcoming.map((m, i) => {
+        const [, mo, dd] = m.date.split('-').map(Number);
+        const wd = WD[new Date(+m.date.slice(0, 4), mo - 1, dd).getDay()];
+        return `<div class="card up ${i === 0 && NEXT.m ? 'first' : ''}">
+          <div class="up-date"><span>${mo}월</span><b>${dd}</b><span>${wd}요일</span></div>
+          <div class="up-main">
+            <div class="opp">${m.opp ? 'vs ' + esc(m.opp) : '상대 미정'}</div>
+            <div class="place">${[m.time, m.place].filter(Boolean).map(esc).join(' · ')}</div>
+            ${m.note ? `<div class="note">${esc(m.note)}</div>` : ''}
+          </div>
+          <span class="dday">${dDay(m.date)}</span>
+        </div>`;
+      }).join('')
+      : '');
+
     const ms = S.matches.slice().reverse();
+    const label = $('period').selectedOptions[0].textContent;
+    $('past-sub').textContent = `${label} · ${ms.length}경기`;
     if (!ms.length) { $('games').innerHTML = `<div class="card empty">이 기간에 기록된 경기가 없습니다.</div>`; return; }
-    $('games').innerHTML = ms.map(m => {
-      const a = Number(m.gf), b = Number(m.ga), has = m.gf !== '' && m.ga !== '' && !isNaN(a) && !isNaN(b);
+    $('games').innerHTML = ms.map((m, idx) => {
+      const a = Number(m.gf), b = Number(m.ga), has = hasScore(m);
       const res = has ? (a > b ? 'W' : a < b ? 'L' : 'D') : '';
       const recs = S.recs.filter(r => r.date === m.date);
       const guests = recs.filter(r => !memberSet.has(r.name)).length;
       const list = (f, u) => recs.filter(r => r[f] > 0).map(r => `${esc(r.name)}${r[f] > 1 ? ` ${r[f]}${u}` : ''}`).join(', ');
       const goals = list('goal', '골'), assists = list('assist', '개');
       const detail = (m.detail || '').split(/[,/]/).map(s => s.trim()).filter(Boolean);
-      return `<div class="card match">
+      return `${idx === 1 ? `<div id="past-rest" ${pastAll ? '' : 'hidden'}>` : ''}<div class="card match">
         <div class="date">${fmtDate(m.date)} ${esc(m.time || '')}</div>
         <div class="opp">vs ${esc(m.opp || '미정')}</div>
         <div class="place">${esc(m.place || '')}${recs.length ? ` · 참석 ${recs.length - guests}명${guests ? ` + 용병 ${guests}명` : ''}` : ''}</div>
         <div class="score">${has ? `<b>${a}:${b}</b><span class="res ${res}">${{ W: '승', L: '패', D: '무' }[res]}</span>` : '<span class="place">결과 대기</span>'}</div>
         ${detail.length ? `<div class="detail">${detail.map((s, i) => `<span>${i + 1}경기 ${esc(s)}</span>`).join('')}</div>` : ''}
         ${goals || assists ? `<div class="who">${goals ? `득점 <b>${goals}</b>` : ''}${goals && assists ? '<br>' : ''}${assists ? `도움 <b>${assists}</b>` : ''}</div>` : ''}
-      </div>`;
-    }).join('');
+      </div>${idx === ms.length - 1 && idx > 0 ? '</div>' : ''}`;
+    }).join('') + (ms.length > 1 ? `<button class="tbl-more" id="past-more">${pastAll ? '접기' : `이전 경기 ${ms.length - 1}개 더 보기`}</button>` : '');
+    const pm = $('past-more');
+    if (pm) pm.addEventListener('click', () => { pastAll = !pastAll; renderGames(); });
   }
 
-  let sortKey = 'att';
+  let sortKey = 'att', tblAll = false;
   function renderTable() {
     const cols = [['no', '번호'], ['name', '이름'], ['att', '출석'], ['goal', '골'], ['assist', '도움'], ['point', '공P']];
     const rows = S.list.slice().sort((a, b) =>
@@ -559,8 +650,10 @@ const VIEW = '<?= view ?>';
         : sortKey === 'no' ? (Number(a.no) || 999) - (Number(b.no) || 999)
           : b[sortKey] - a[sortKey] || a.name.localeCompare(b.name, 'ko'));
     $('tbl').innerHTML = `<thead><tr>${cols.map(([k, t]) => `<th data-k="${k}" class="${k === sortKey ? 'sorted' : ''}">${t}</th>`).join('')}</tr></thead>
-      <tbody>${rows.map(s => `<tr class="${s.name === ME ? 'mine' : ''}"><td>${esc(s.no)}</td><td class="name">${esc(s.name)}</td><td>${s.att}</td><td>${s.goal}</td><td>${s.assist}</td><td>${s.point}</td></tr>`).join('')}</tbody>`;
+      <tbody>${(tblAll ? rows : rows.slice(0, 10).concat(rows.slice(10).filter(s => s.name === ME))).map(s => `<tr class="${s.name === ME ? 'mine' : ''}"><td>${esc(s.no)}</td><td class="name">${esc(s.name)}</td><td>${s.att}</td><td>${s.goal}</td><td>${s.assist}</td><td>${s.point}</td></tr>`).join('')}</tbody>`;
     $('tbl').querySelectorAll('th').forEach(th => th.addEventListener('click', () => { sortKey = th.dataset.k; renderTable(); }));
+    $('tbl-more').hidden = rows.length <= 10;
+    $('tbl-more').textContent = tblAll ? '접기' : `전체 ${rows.length}명 보기`;
   }
 
   function renderDash() {
@@ -591,10 +684,17 @@ const VIEW = '<?= view ?>';
     const maxAtt = Math.max(1, ...att.shown.map(x => x.att));
     const winRate = (S.w + S.d + S.l) ? Math.round((S.w / (S.w + S.d + S.l)) * 100) : 0;
     const diff = S.gf - S.ga;
-    const mini = (t, f, u) => `<div><h3>${t}</h3><ul class="rank-list">${t && f.shown.length ? f.shown.map(x => `<li class="${x.rank <= 3 ? 'podium' : ''}"><span class="r">${x.rank}</span><span class="n">${esc(x.name)}</span><span class="v">${x[u]}${plus(x.name, u)}</span></li>`).join('') : '<li class="n" style="color:var(--text-3)">기록 없음</li>'}</ul>${f.hidden > 0 ? `<div class="more" style="padding-left:30px">외 ${f.hidden}명 동률</div>` : ''}</div>`;
+    const KIT = (document.querySelector('.brand .kit') || {}).src || '';
+    const PIC = {
+      att: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17M9 15l2 2 4-4"/></svg>',
+      goal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8.2l3.4 2.5-1.3 4h-4.2l-1.3-4z"/><path d="M12 3v5.2M20.6 9.7l-5.2 1M17.3 19.5l-3.2-4.8M6.7 19.5l3.2-4.8M3.4 9.7l5.2 1" stroke-width="1.6"/></svg>',
+      assist: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="2.5"/><path d="M8 16C11 10 15 7.5 20 7"/><path d="M16.5 4.5 20 7l-2.6 3.3"/></svg>'
+    };
+    const ttl = (k, t) => `<span class="ttl">${PIC[k]}${t}</span>`;
+    const mini = (t, f, u) => `<div><h3>${ttl(u, t)}</h3><ul class="rank-list">${t && f.shown.length ? f.shown.map(x => `<li class="${x.rank <= 3 ? 'podium' : ''}"><span class="r">${x.rank}</span><span class="n">${esc(x.name)}</span><span class="v">${x[u]}${plus(x.name, u)}</span></li>`).join('') : '<li class="n" style="color:var(--text-3)">기록 없음</li>'}</ul>${f.hidden > 0 ? `<div class="more" style="padding-left:30px">외 ${f.hidden}명 동률</div>` : ''}</div>`;
 
     box.innerHTML = `
-      <div class="dash-top"><div class="crest">GT</div><div><b>${esc(cfg['팀명'] || 'GT FC')} 매치 리포트</b><span>${esc(label)} · ${ms.length}번째 경기</span></div></div>
+      <div class="dash-top"><img class="kit-sm" alt="" src="${KIT}"><div><b>${esc(cfg['팀명'] || 'GT FC')} 매치 리포트</b><span>${esc(label)} · ${ms.length}번째 경기</span></div></div>
       <div class="dm">
         <div class="dm-when">${fmtLong(m.date)}${m.time ? `<span>${esc(m.time)}</span>` : ''}</div>
         ${m.place ? `<div class="dm-place"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>${esc(m.place)}</div>` : ''}
@@ -613,7 +713,7 @@ const VIEW = '<?= view ?>';
         <div><b>${winRate}%</b><span>승률</span></div>
         <div><b>${(diff > 0 ? '+' : '') + diff}</b><span>득실차</span></div>
       </div>
-      <h3>출석 순위 <span>${esc(label)} 누적</span></h3>
+      <h3>${ttl('att', '출석 순위')}<span>${esc(label)} 누적</span></h3>
       <div class="bars">${att.shown.map(x => `
         <div class="bar-row ${x.rank === 1 ? 'leader podium' : x.rank <= 3 ? 'podium' : ''}">
           <span class="bar-rank">${x.rank}</span><span class="bar-name">${esc(x.name)}</span>
@@ -631,37 +731,76 @@ const VIEW = '<?= view ?>';
     const act = members.filter(m => m.status !== '휴면').slice().sort((a, b) => (Number(a.no) || 999) - (Number(b.no) || 999));
     const rest = members.filter(m => m.status === '휴면');
     $('roster-sub').textContent = `활동 ${act.length}명${rest.length ? ` · 휴면 ${rest.length}명` : ''}`;
-    $('roster').innerHTML = act.concat(rest).map(m => `<div${m.status === '휴면' ? ' style="opacity:.5"' : ''}><span class="no">${esc(m.no || '-')}</span><b>${esc(m.name)}</b><span class="pos">${esc(m.status === '휴면' ? '휴면' : m.pos)}</span></div>`).join('');
+    // 회비 납부 현황: 시트 '회비' 탭(연도·이름·구분·납부). 올해 행이 없으면 가장 최근 연도
+    const duesAll = (DATA.dues || []).filter(d => d.name);
+    const dYears = [...new Set(duesAll.map(d => +d.year).filter(Boolean))];
+    const DY = dYears.includes(thisYear) ? thisYear : dYears.length ? Math.max(...dYears) : thisYear;
+    const dues = {};
+    duesAll.filter(d => +d.year === DY || !d.year).forEach(d => (dues[d.name] = d));
+    const hasDues = Object.values(dues).some(d => d.type);
+    const nowMonth = DY === thisYear ? today.getMonth() + 1 : 0;
+    const done = v => /^(완료|o|y|✓|납부|\d{4}-\d{1,2}-\d{1,2})/i.test(String(v).trim());
+    const dueCell = name => {
+      if (!hasDues) return '';
+      const d = dues[name];
+      if (!d || !d.type) return `<span class="due none"><b>-</b></span>`;
+      if (d.type.indexOf('연') === 0) return `<span class="due${done(d.paid) ? '' : ' none'}"><em>연납</em><b>${done(d.paid) ? '납부 완료' : '미납'}</b></span>`;
+      const mo = Math.max(0, Math.min(12, parseInt(d.paid, 10) || 0));
+      const dots = Array.from({ length: 12 }, (_, i) => `<i class="${i < mo ? 'on' : ''}${i + 1 === nowMonth ? ' now' : ''}"></i>`).join('');
+      return `<span class="due${mo ? '' : ' none'}"><em>월납</em><b>${mo ? mo + '월까지' : '미납'}</b><span class="months" aria-hidden="true">${dots}</span></span>`;
+    };
+    if (hasDues) {
+      const list = Object.values(dues).filter(d => memberSet.has(d.name) && d.type);
+      const yr = list.filter(d => d.type.indexOf('연') === 0), mon = list.filter(d => d.type.indexOf('월') === 0);
+      $('due-sum').hidden = false;
+      $('due-sum').innerHTML = `<span>${DY} 회비</span><span>연납 <b>${yr.length}</b>명 · 완료 <b>${yr.filter(d => done(d.paid)).length}</b></span><span>월납 <b>${mon.length}</b>명</span>`;
+    }
+    $('roster').innerHTML = act.concat(rest).map(m => `<div${m.status === '휴면' ? ' style="opacity:.5"' : ''}><span class="no">${esc(m.no || '-')}</span><b>${esc(m.name)}</b><span class="pos">${esc(m.status === '휴면' ? '휴면' : m.pos)}</span>${dueCell(m.name)}</div>`).join('');
+    // 회비 계좌: 시트 설정 탭의 '회비 계좌'(예: 카카오뱅크 3333-…)·'예금주'
+    const acct = String(cfg['회비 계좌'] || '').trim();
+    if (acct) {
+      const num = (acct.match(/[\d-]{6,}/) || [acct])[0];
+      const bankName = acct.replace(num, '').trim();
+      $('bank').hidden = false;
+      $('bank').innerHTML = `<div class="bank-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 4l9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg></div>
+        <div class="bank-info"><span>회비 계좌 · ${esc(bankName)}${cfg['예금주'] ? ' · 예금주 ' + esc(cfg['예금주']) : ''}</span><b>${esc(num)}</b></div>
+        <button type="button" class="copy" id="copy-acct">복사</button>`;
+      $('copy-acct').addEventListener('click', e => {
+        const btn = e.currentTarget, text = `${bankName} ${num}`.trim();
+        const ok = () => { btn.textContent = '복사됨'; btn.classList.add('done'); setTimeout(() => { btn.textContent = '복사'; btn.classList.remove('done'); }, 1500); };
+        const fallback = () => { const t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); ok(); } catch (err) {} t.remove(); };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, fallback); else fallback();
+      });
+    }
     $('rules-title').textContent = cfg['회칙 제목'] || '회칙';
     const secs = [];
     (DATA.rules || []).forEach(r => { const k = r.sec || '기타'; let s = secs.find(x => x.k === k); if (!s) secs.push(s = { k, items: [] }); s.items.push(r.text); });
     $('rules').innerHTML = secs.length
-      ? secs.map((s, i) => `<details${i === 0 ? ' open' : ''}><summary>${esc(s.k)}</summary><ol>${s.items.map(t => `<li>${esc(t)}</li>`).join('')}</ol></details>`).join('')
+      ? secs.map((s, i) => `<details${i === 0 ? ' open' : ''}><summary>${esc(s.k)}</summary><ol>${s.items.map(t => `<li>${esc(t).replace(/^(제\d+조\([^)]*\))/, '<b>$1</b>')}</li>`).join('')}</ol></details>`).join('')
       : `<div class="empty">회칙이 아직 등록되지 않았습니다.</div>`;
   }
 
   function renderAll() {
     const key = $('period').value;
     S = compute(key);
-    renderHeader(key); renderDash(); renderTeam(); renderMe(); renderBars(key); renderTrend(); renderPoints(); renderGames(); renderTable();
+    renderHeader(key); renderDash(); renderTeam(); renderMe(); renderBars(key); renderPoints(); renderGames(); renderTable();
     $('foot').textContent = `${cfg['팀명'] || 'GT FC'} · 마지막 갱신 ${DATA.updated || ''}`;
   }
 
   // ---------- 이벤트 ----------
   if (VIEW === 'card') document.body.classList.add('card-mode');
-  $('go-att').addEventListener('click', () => document.querySelector('#tabs [data-t="att"]').click());
+  const openTab = t => {
+    document.querySelectorAll('#tabs button').forEach(x => x.classList.toggle('on', x.dataset.t === t));
+    document.querySelectorAll('.panel').forEach(p => (p.hidden = p.id !== 'p-' + t));
+    hideTip();
+    scrollTo({ top: 0 });
+  };
+  $('tbl-more').addEventListener('click', () => { tblAll = !tblAll; renderTable(); });
+  $('go-rec').addEventListener('click', () => openTab('rec'));
   $('period').value = defaultPeriod();
   $('period').addEventListener('change', renderAll);
   $('me').addEventListener('change', e => { ME = e.target.value; store.set('gtfc_me', ME); renderAll(); });
-  $('tabs').addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return;
-    document.querySelectorAll('#tabs button').forEach(x => x.classList.toggle('on', x === b));
-    document.querySelectorAll('.panel').forEach(p => (p.hidden = p.id !== 'p-' + b.dataset.t));
-    hideTip();
-    if (b.dataset.t === 'att') renderTrend();
-    scrollTo({ top: 0 });
-  });
-  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(renderTrend, 150); });
+  $('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) openTab(b.dataset.t); });
   addEventListener('scroll', hideTip, { passive: true });
   renderAll();
 })();
