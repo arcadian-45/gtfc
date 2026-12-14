@@ -104,8 +104,8 @@
   .dday { margin-left: auto; flex: none; font-size: 11px; font-weight: 700; color: var(--text); background: var(--surface-2); border-radius: 999px; padding: 3px 9px; font-variant-numeric: tabular-nums; }
   .notice { background: var(--accent-soft); color: var(--text); font-size: 13px; padding: 10px 14px; border-radius: 14px; margin-bottom: 12px; }
   .tabs-bar { position: sticky; top: 0; z-index: 20; background: var(--bg); padding: 8px 0; }
-  .tabs { display: flex; gap: 4px; background: var(--surface-2); border-radius: 14px; padding: 4px; }
-  .tabs button { flex: 1; background: none; border: 0; color: var(--text-3); padding: 9px 0; font-size: 14px; font-weight: 600; border-radius: 10px; cursor: pointer; transition: background .15s, color .15s; }
+  .tabs { display: flex; gap: 2px; background: var(--surface-2); border-radius: 14px; padding: 4px; }
+  .tabs button { flex: 1 1 auto; min-width: 44px; white-space: nowrap; background: none; border: 0; color: var(--text-3); padding: 9px 6px; font-size: 14px; letter-spacing: -0.03em; font-weight: 600; border-radius: 10px; cursor: pointer; transition: background .15s, color .15s; }
   .tabs button.on { background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
 
   main { padding: 6px 0 30px; }
@@ -275,7 +275,8 @@
   .bank-info { flex: 1; min-width: 0; }
   .bank-info span { display: block; font-size: 12px; color: var(--text-3); }
   .bank-info b { display: block; font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; margin: 1px 0; }
-  .bank-info small { font-size: 13px; color: var(--text-2); }
+  .bank-info b { white-space: nowrap; }
+  .bank-info small { font-size: 13px; color: var(--text-2); word-break: keep-all; }
   .copy { flex: none; border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer; }
   .copy.done { background: var(--ink); color: var(--ink-fg); border-color: var(--ink); }
 
@@ -287,6 +288,8 @@
 
   footer { text-align: center; font-size: 12px; color: var(--text-3); padding: 0 0 30px; }
 
+  @media (max-width: 380px) { .tabs button { font-size: 13px; padding: 9px 4px; } }
+  @media (max-width: 350px) { .bank-ico { display: none; } .bank-info b { font-size: 16px; } }
   @media (max-width: 420px) {
     .eyebrow { letter-spacing: .08em; font-size: 10px; }
     .rank-grid { grid-template-columns: 1fr; }
@@ -320,9 +323,9 @@
 <div class="tabs-bar">
   <nav class="wrap"><div class="tabs" id="tabs">
     <button data-t="home" class="on">홈</button>
-    <button data-t="rec">기록</button>
+    <button data-t="rec">개인기록</button>
     <button data-t="games">일정·결과</button>
-    <button data-t="members">회원</button>
+    <button data-t="members">회원·회비</button>
     <button data-t="rules">회칙</button>
   </div></nav>
 </div>
@@ -364,12 +367,12 @@
   </section>
 
   <section class="panel" id="p-members" hidden>
+    <div class="card bank" id="bank" hidden></div>
     <div class="card"><h2>운영진</h2><p class="sub" id="staff-sub"></p><div class="staff" id="staff"></div></div>
     <div class="card"><h2>회원 명부</h2><p class="sub" id="roster-sub"></p><div class="due-sum" id="due-sum" hidden></div><div class="roster" id="roster"></div></div>
   </section>
 
   <section class="panel" id="p-rules" hidden>
-    <div class="card bank" id="bank" hidden></div>
     <div class="card"><h2 id="rules-title">회칙</h2><p class="sub">장을 누르면 펼쳐집니다.</p><div id="rules"></div></div>
   </section>
 </main>
