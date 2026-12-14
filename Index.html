@@ -27,7 +27,8 @@
     --hero: #f6f7f9;
     --ink: #191f28; --ink-fg: #ffffff;
     --club-bg: linear-gradient(160deg, #e3ecfa 0%, #f1f5fc 45%, #ffffff 82%);
-    --crest-bg: linear-gradient(145deg, #5a7fb5 0%, #34548a 100%);
+    --crest-bg: linear-gradient(145deg, #f3f9c4 0%, #e2f08a 100%);
+    --crest-fg: #2a3410;
     --chip-bg: rgba(255, 255, 255, .72);
     --pitch: #2d5a96;
     --shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 4px 16px rgba(16, 24, 40, .04);
@@ -54,7 +55,8 @@
       --hero: #22262c;
       --ink: #eef0f3; --ink-fg: #101215;
       --club-bg: linear-gradient(160deg, #1d2738 0%, #1c2029 45%, #1b1e23 80%);
-      --crest-bg: linear-gradient(145deg, #5f83ba 0%, #3a5a91 100%);
+      --crest-bg: linear-gradient(145deg, #e4ef9e 0%, #c9dc6a 100%);
+      --crest-fg: #222b0c;
       --chip-bg: rgba(255, 255, 255, .06);
       --pitch: #9db8e0;
       --shadow: none;
@@ -81,10 +83,10 @@
   .eyebrow i { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: var(--text-3); margin: 0 7px 2px; opacity: .6; }
   .brand { position: relative; display: flex; align-items: center; gap: 14px; padding: 12px 18px 16px; }
   /* 단색 모노그램: 라이트=검정 바탕, 다크=흰 바탕. 바깥 얇은 링 */
-  /* 엠블럼: 차분한 블루 + 유니폼 핀스트라이프 + 윗부분 은은한 광택 */
-  .crest { position: relative; overflow: hidden; width: 48px; height: 48px; border-radius: 15px; background: var(--crest-bg); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 16px; letter-spacing: -0.04em; flex: none; box-shadow: 0 0 0 3px var(--surface), 0 0 0 4px var(--line), 0 6px 14px rgba(52, 84, 138, .18); text-shadow: 0 1px 1px rgba(0, 0, 0, .15); }
-  .crest::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(135deg, rgba(255, 255, 255, .10) 0 2px, transparent 2px 7px); }
-  .crest::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255, 255, 255, .22) 0%, rgba(255, 255, 255, 0) 48%); }
+  /* 엠블럼: 옅은 형광 노랑 + 유니폼 핀스트라이프 + 윗부분 은은한 광택 */
+  .crest { position: relative; overflow: hidden; width: 48px; height: 48px; border-radius: 15px; background: var(--crest-bg); color: var(--crest-fg); display: grid; place-items: center; font-weight: 800; font-size: 16px; letter-spacing: -0.04em; flex: none; box-shadow: 0 0 0 3px var(--surface), 0 0 0 4px var(--line), 0 6px 14px rgba(150, 170, 40, .16); }
+  .crest::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(135deg, rgba(60, 80, 0, .07) 0 2px, transparent 2px 7px); }
+  .crest::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255, 255, 255, .35) 0%, rgba(255, 255, 255, 0) 50%); }
   .crest b { position: relative; z-index: 1; font-weight: 800; }
   .brand > div { min-width: 0; }
   .brand h1 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.2; }
