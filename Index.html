@@ -269,7 +269,7 @@
   #rules li b { color: var(--text); font-weight: 700; }
 
   /* 회비 계좌 */
-  .bank { display: flex; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 10px 12px 10px 14px; margin-bottom: 12px; }
+  .bank { display: flex; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 10px 12px 10px 14px; margin: 12px 0 10px; }
   .bank-ico { width: 32px; height: 32px; border-radius: 10px; background: var(--surface-2); display: grid; place-items: center; flex: none; color: var(--text-2); }
   .bank-ico svg { width: 18px; height: 18px; }
   .bank-info { flex: 1; min-width: 0; }
@@ -330,9 +330,9 @@
 
 <main class="wrap">
   <section class="panel" id="p-home">
-    <div class="bank" id="bank" hidden></div>
     <div class="dash" id="dash"></div>
     <button class="go" id="go-rec">내 기록·전체 순위 보기</button>
+    <div class="bank" id="bank" hidden></div>
   </section>
 
   <section class="panel" id="p-rec" hidden>
