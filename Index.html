@@ -105,8 +105,10 @@
   .hero-sched .d b { font-size: 15px; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
   .hero-sched .wd { font-size: 11px; color: var(--text-3); margin-left: 3px; }
   .hero-sched .t { flex: none; width: 38px; font-variant-numeric: tabular-nums; color: var(--text); font-weight: 500; }
-  .hero-sched .at { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .hero-sched .at i { font-style: normal; color: var(--text-3); margin-left: 6px; }
+  .hero-sched .at { flex: 1; min-width: 0; line-height: 1.4; }
+  .hero-sched .at span, .hero-sched .at i { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hero-sched .at i { font-style: normal; font-size: 12px; color: var(--text-3); }
+  .hero-sched .dday { min-width: 46px; text-align: center; }
   .hero-sched li.tbd .at { color: var(--text-3); }
   .dday { margin-left: auto; flex: none; font-size: 11px; font-weight: 700; color: var(--text); background: var(--surface-2); border-radius: 999px; padding: 3px 9px; font-variant-numeric: tabular-nums; }
   .notice { background: var(--accent-soft); color: var(--text); font-size: 13px; padding: 10px 14px; border-radius: 14px; margin-bottom: 12px; }
@@ -500,7 +502,7 @@ const VIEW = '<?= view ?>';
       const day = `<b>${mo}.${dd}</b><span class="wd">${wd}</span>`;
       if (r.tbd) return `<li class="tbd"><span class="d">${day}</span><span class="t"></span><span class="at">${NEXT.rest ? '1월 휴식기' : '일정 미정'}</span><span class="dday tbd">${NEXT.rest ? '휴식' : '미정'}</span></li>`;
       const m = r.m;
-      return `<li><span class="d">${day}</span><span class="t">${esc(String(m.time || '').split('~')[0])}</span><span class="at">${esc(m.place || '장소 미정')}${m.opp ? `<i>vs ${esc(m.opp)}</i>` : ''}</span><span class="dday">${dDay(m.date)}</span></li>`;
+      return `<li><span class="d">${day}</span><span class="t">${esc(String(m.time || '').split('~')[0])}</span><span class="at"><span>${esc(m.place || '장소 미정')}</span>${m.opp ? `<i>vs ${esc(m.opp)}</i>` : ''}</span><span class="dday">${dDay(m.date)}</span></li>`;
     };
     $('summary').innerHTML = `<div class="hero-sched"><div class="hs-head">다음 일정${rows.length > 3 ? `<button type="button" id="hs-more">전체 ${upcoming.length}경기 보기</button>` : ''}</div><ul>${rows.slice(0, 3).map(line).join('')}</ul></div>`;
     const more = $('hs-more'); if (more) more.addEventListener('click', () => openTab('games'));
