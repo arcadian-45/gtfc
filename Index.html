@@ -410,12 +410,12 @@ const VIEW = '<?= view ?>';
   const recDates = new Set(allRecs.map(r => r.date));
   // 결과·기록이 없고 오늘 이후인 경기 = 일정. 나머지는 지난 경기(결과 미입력이면 '결과 대기')
   const isUpcoming = m => !hasScore(m) && !recDates.has(m.date) && m.date >= todayStr;
-  // 시즌: 설정 탭 '시즌 시작 연도'(예: 2027) 이전 기록은 그 해가 되면 웹에서 숨김(시트에는 그대로).
-  // 시즌 시작 전(지금 연도 < 시작 연도)에는 지금 연도 기록을 계속 보여 줌. 일정(예정 경기)은 항상 표시.
+  // 시즌: 설정 탭 '시즌 시작 연도'(예: 2027). 그 해가 되면 처음 화면은 그 해 기록부터 보여 주고,
+  // 지난 연도 기록은 기간 선택에서 고를 때만 보임. 시즌 시작 전에는 지금 연도 기준. 일정은 항상 표시.
   const seasonStart = Number(cfg['시즌 시작 연도']) || 0;
   const minYear = seasonStart ? Math.min(seasonStart, today.getFullYear()) : 0;
   const inSeason = d => +String(d).slice(0, 4) >= minYear;
-  const playedAll = allMatches.filter(m => !isUpcoming(m) && inSeason(m.date));
+  const playedAll = allMatches.filter(m => !isUpcoming(m));
   const upcoming = allMatches.filter(isUpcoming);
   const dDay = d => {
     const [y, m, dd] = d.split('-').map(Number);
@@ -443,7 +443,8 @@ const VIEW = '<?= view ?>';
     return h === 'ALL' || (h === 'H1' ? mo <= 6 : mo >= 7);
   }
   function defaultPeriod() {
-    const latest = playedAll.length ? playedAll[playedAll.length - 1].date : null;
+    const cur = playedAll.filter(m => inSeason(m.date));
+    const latest = cur.length ? cur[cur.length - 1].date : null;
     const y = latest ? latest.slice(0, 4) : String(thisYear);
     const h = latest ? (+latest.slice(5, 7) <= 6 ? 'H1' : 'H2') : (today.getMonth() < 6 ? 'H1' : 'H2');
     return `${y}-${h}`;
