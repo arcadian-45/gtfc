@@ -10,17 +10,22 @@
  *  - 회원: 등번호 | 이름 | 포지션 | 역할 | 상태 | 비고   (상태: 활동 / 휴면 / 탈퇴, 역할: 운영진 직함)
  *  - 회칙: 구분 | 내용                           (한 줄 = 조항 하나, 구분이 같은 줄끼리 묶어서 표시)
  *  - 설정: 항목 | 값
- *  - 회비: 연도 | 이름 | 구분 | 납부 | 비고   (구분: 연납/월납, 납부: 연납은 '완료', 월납은 마지막으로 낸 달 숫자 예: 3)
+ *  - 회비납부: 연도 | 이름 | 구분 | 납부 | 비고   (구분: 연납/월납, 납부: 연납은 '완료', 월납은 마지막으로 낸 달 숫자 예: 3)
+ *  - 입출금: 날짜 | 구분 | 항목 | 금액 | 잔액 | 이름(비공개) | 비고(비공개)   (통장 거래 1건 = 1행, 날짜순)
+ *      구분: 이월(시작 잔액만 적는 줄) / 입금 / 출금
+ *
+ * 회비 개인정보: 웹페이지는 링크만 있으면 누구나 볼 수 있으므로, 회비납부·입출금 탭은 원본을 보내지 않고
+ * 서버에서 인원수·합계로 바꾼 값만 보냅니다(duesSummary_, money_). 이름·개인별 납부 상태·비고는 나가지 않습니다.
  *
  * 화면 디자인: 드라이브 폴더(VIEW_FOLDER_ID)의 최신 'gtfc-view.html' 파일을 씁니다.
  * Claude가 그 폴더에 새 파일만 올리면 재배포 없이 디자인이 바뀝니다(최대 1분 뒤 반영).
  * 파일을 못 읽거나 오류가 나면 이 프로젝트의 Index 파일을 씁니다.
- * 웹페이지 주소 뒤에 ?view=card 를 붙이면 카톡 공유용 대시보드 한 장만 보여 줍니다.
+ * 웹페이지 주소 뒤에 ?view=card 를 붙이면 카톡 공유용 대시보드 한 장만, ?view=dues 를 붙이면 회비 메뉴가 바로 열립니다.
  * 회원 탭에 없는 이름(예: 홍길동(용병1))은 용병으로 보고 순위에서 뺍니다.
  */
 
 const TZ = 'Asia/Seoul';
-const TAB = { MATCH: '경기', REC: '기록', MEM: '회원', RULE: '회칙', CFG: '설정', DUES: '회비' };
+const TAB = { MATCH: '경기', REC: '기록', MEM: '회원', RULE: '회칙', CFG: '설정', DUES: '회비납부', BANK: '입출금' };
 const VIEW_FOLDER_ID = '1uRBiAJcviO_N1L4-i5TW1D0jUmOWC279';
 const VIEW_FILE = 'gtfc-view.html';
 
@@ -56,9 +61,12 @@ function loadData_() {
   const config = {};
   cfgRows.forEach(function (r) { if (r['항목']) config[r['항목']] = r['값'] || ''; });
 
+  const memRows = readTable_(ss, TAB.MEM);
+  const dueRows = readTable_(ss, TAB.DUES);
+
   return {
     config: config,
-    members: readTable_(ss, TAB.MEM).map(function (r) {
+    members: memRows.map(function (r) {
       return { no: r['등번호'], name: r['이름'], pos: r['포지션'] || '', role: r['역할'] || '', status: r['상태'] || '활동' };
     }).filter(function (m) { return m.name; }),
     matches: readTable_(ss, TAB.MATCH).map(function (r) {
@@ -71,16 +79,93 @@ function loadData_() {
       return {
         date: normDate_(r['날짜']), name: r['이름'],
         att: r['출석'] === '' ? 1 : Number(r['출석']) || 0,
-        goal: Number(r['골']) || 0, assist: Number(r['어시']) || 0, note: r['비고']
+        goal: Number(r['골']) || 0, assist: Number(r['어시']) || 0
       };
     }).filter(function (r) { return r.date && r.name; }),
     rules: readTable_(ss, TAB.RULE).map(function (r) {
       return { sec: r['구분'], text: r['내용'] };
     }).filter(function (r) { return r.text; }),
-    dues: readTable_(ss, TAB.DUES).map(function (r) {
-      return { year: r['연도'], name: r['이름'], type: r['구분'] || '', paid: r['납부'] || '' };
-    }).filter(function (r) { return r.name; }),
+    duesSummary: duesSummary_(dueRows, memRows),
+    money: money_(readTable_(ss, TAB.BANK), memRows.concat(dueRows).map(function (r) { return r['이름']; }), config['통장 기준일']),
     updated: Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm')
+  };
+}
+
+// 납부 현황을 이름 없이 인원수로만. 올해 행이 없으면 가장 최근 연도. 한 사람은 한 칸에만 셉니다.
+// { year, total, yearDone, months: [{ m: 3, n: 5 }, …], unpaid, unset }
+function duesSummary_(rows, memRows) {
+  const active = {};
+  memRows.forEach(function (r) { if (r['이름'] && r['상태'] !== '탈퇴') active[r['이름']] = true; });
+  const list = rows.filter(function (r) { return Number(r['연도']) && active[r['이름']]; });
+  if (!list.some(function (r) { return r['구분']; })) return null;
+  const years = list.map(function (r) { return Number(r['연도']); });
+  const now = Number(Utilities.formatDate(new Date(), TZ, 'yyyy'));
+  const year = years.indexOf(now) >= 0 ? now : Math.max.apply(null, years);
+
+  const people = {};
+  list.forEach(function (r) { if (Number(r['연도']) === year) people[r['이름']] = r; });
+  const out = { year: year, total: 0, yearDone: 0, months: [], unpaid: 0, unset: 0 };
+  const byMonth = {};
+  Object.keys(people).forEach(function (name) {
+    const type = people[name]['구분'], paid = people[name]['납부'];
+    out.total++;
+    if (type.indexOf('연') === 0) {
+      if (/^(납부|완료|o|y|✓|\d{4}-\d{1,2}-\d{1,2})/i.test(paid)) out.yearDone++; else out.unpaid++;
+    } else if (type.indexOf('월') === 0) {
+      const m = Math.min(12, parseInt(paid, 10) || 0);
+      if (m > 0) byMonth[m] = (byMonth[m] || 0) + 1; else out.unpaid++;
+    } else out.unset++;
+  });
+  out.months = Object.keys(byMonth).map(Number).sort(function (a, b) { return b - a; })
+    .map(function (m) { return { m: m, n: byMonth[m] }; });
+  return out;
+}
+
+// 통장 내역을 이름 없이 월별로. 입금은 항목별로 묶어 인원·합계만, 출금은 건별로 보냅니다.
+// 이름은 시트의 '이름(비공개)' 칸에만 적습니다. 실수로 '항목'에 들어간 회원·입금자 이름은 '회원'으로 바꿉니다.
+// { balance, asOf, months: [{ ym, inSum, outSum, ins: [{ label, amt, n, unit }], outs: [{ date, label, amt }] }] }
+function money_(rows, names, asOfText) {
+  const P_NAME = '이름(비공개)';
+  const num = function (s) { return Number(String(s || '').replace(/[^\d.-]/g, '')) || 0; };
+  const hide = names.concat(rows.map(function (r) { return r[P_NAME]; }))
+    .filter(function (n, i, a) { return n && n.length > 1 && a.indexOf(n) === i; })
+    .sort(function (a, b) { return b.length - a.length; });
+  const clean = function (s) { return hide.reduce(function (t, n) { return t.split(n).join('회원'); }, String(s || '')).trim(); };
+
+  const list = rows.map(function (r) {
+    return { date: normDate_(r['날짜']), kind: r['구분'], label: clean(r['항목']), amt: Math.abs(num(r['금액'])), bal: r['잔액'], who: r[P_NAME] };
+  }).filter(function (r) { return r.date; })
+    .sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+  if (!list.length) return null;
+
+  const withBal = list.filter(function (r) { return r.bal !== '' && r.bal != null; });
+  const lastDate = list[list.length - 1].date, asOf = normDate_(asOfText);
+  const months = {};
+  list.forEach(function (r) {
+    if (r.kind !== '입금' && r.kind !== '출금') return;
+    const ym = r.date.slice(0, 7);
+    const m = months[ym] = months[ym] || { ym: ym, inSum: 0, outSum: 0, ins: [], outs: [] };
+    if (r.kind === '출금') {
+      m.outSum += r.amt;
+      m.outs.push({ date: r.date, label: r.label || '기타 지출', amt: r.amt });
+      return;
+    }
+    const label = r.label || '기타 입금';
+    let g = m.ins.filter(function (x) { return x.label === label; })[0];
+    if (!g) m.ins.push(g = { label: label, amt: 0, rows: 0, who: {}, noName: false });
+    m.inSum += r.amt; g.amt += r.amt; g.rows++;
+    if (r.who) g.who[r.who] = true; else g.noName = true;
+  });
+  return {
+    balance: withBal.length ? num(withBal[withBal.length - 1].bal) : null,
+    asOf: asOf > lastDate ? asOf : lastDate,
+    months: Object.keys(months).sort().map(function (k) {
+      const m = months[k];
+      m.ins = m.ins.map(function (g) {
+        return { label: g.label, amt: g.amt, n: g.noName ? g.rows : Object.keys(g.who).length, unit: g.noName ? '건' : '명' };
+      });
+      return m;
+    })
   };
 }
 
@@ -150,7 +235,8 @@ function setup() {
     [TAB.MEM, ['등번호', '이름', '포지션', '역할', '상태', '비고']],
     [TAB.RULE, ['구분', '내용']],
     [TAB.CFG, ['항목', '값']],
-    [TAB.DUES, ['연도', '이름', '구분', '납부', '비고']]
+    [TAB.DUES, ['연도', '이름', '구분', '납부', '비고']],
+    [TAB.BANK, ['날짜', '구분', '항목', '금액', '잔액', '이름(비공개)', '비고(비공개)']]
   ];
   defs.forEach(function (d) {
     let sh = ss.getSheetByName(d[0]);
@@ -163,6 +249,8 @@ function setup() {
 
   ss.getSheetByName(TAB.MATCH).getRange('A2:A').setNumberFormat('yyyy-mm-dd');
   ss.getSheetByName(TAB.REC).getRange('A2:A').setNumberFormat('yyyy-mm-dd');
+  ss.getSheetByName(TAB.BANK).getRange('A2:A').setNumberFormat('yyyy-mm-dd');
+  ss.getSheetByName(TAB.BANK).getRange('D2:E').setNumberFormat('#,##0');
 
   const cfg = ss.getSheetByName(TAB.CFG);
   if (cfg.getLastRow() < 2) {

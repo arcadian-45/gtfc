@@ -247,17 +247,6 @@
   .roster .no { display: block; font-size: 20px; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; line-height: 1.2; }
   .roster b { font-size: 14px; font-weight: 600; }
   .roster span.pos { display: block; font-size: 11px; color: var(--text-3); min-height: 15px; }
-  .roster .due { display: block; margin-top: 7px; padding-top: 7px; border-top: 1px solid var(--line); font-size: 11px; color: var(--text-2); line-height: 1.35; }
-  .roster .due em { font-style: normal; font-size: 10px; font-weight: 700; color: var(--text-3); margin-right: 4px; }
-  .roster .due b { font-size: 11.5px; font-weight: 700; color: var(--text); }
-  .roster .due.none b { color: var(--text-3); font-weight: 600; }
-  .months { display: flex; justify-content: center; gap: 2px; margin-top: 5px; }
-  .months i { width: 5px; height: 5px; border-radius: 50%; background: var(--line); }
-  .months i.on { background: var(--text-2); }
-  .months i.now { box-shadow: 0 0 0 1.5px var(--text-3); }
-  .due-sum { display: flex; flex-wrap: wrap; gap: 6px; margin: -6px 0 14px; }
-  .due-sum span { font-size: 12px; color: var(--text-2); background: var(--surface-2); border-radius: 999px; padding: 4px 10px; }
-  .due-sum b { color: var(--text); font-weight: 700; }
   #rules details { border-bottom: 1px solid var(--grid); }
   #rules details:last-child { border-bottom: 0; }
   #rules summary { list-style: none; cursor: pointer; padding: 13px 0; font-weight: 700; font-size: 15px; display: flex; justify-content: space-between; }
@@ -267,6 +256,31 @@
   #rules ol { margin: 0 0 14px; padding-left: 0; list-style: none; font-size: 14px; line-height: 1.6; color: var(--text-2); }
   #rules li { margin-bottom: 12px; white-space: pre-line; }
   #rules li b { color: var(--text); font-weight: 700; }
+
+  /* 회비: 잔고·월별 내역·납부 현황 */
+  .bal span { display: block; font-size: 13px; font-weight: 600; color: var(--text-2); }
+  .bal b { display: block; font-size: 32px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.3; font-variant-numeric: tabular-nums; }
+  .bal b small { font-size: 20px; font-weight: 700; margin-left: 1px; }
+  .bal i { display: block; font-style: normal; font-size: 12px; color: var(--text-3); margin-top: 2px; }
+  .mon-nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .mon-nav h2 { margin: 0; }
+  .mon-nav button { width: 36px; height: 36px; border: 0; border-radius: 50%; background: var(--surface-2); color: var(--text); display: inline-grid; place-items: center; cursor: pointer; margin-left: 6px; }
+  .mon-nav button:disabled { opacity: .35; cursor: default; }
+  .mon-nav svg { width: 16px; height: 16px; }
+  .flow { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--surface-2); border-radius: 14px; padding: 12px 4px; text-align: center; }
+  .flow div + div { border-left: 1px solid var(--line); }
+  .flow span { display: block; font-size: 12px; color: var(--text-2); }
+  .flow b { display: block; font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .plus-amt { color: var(--accent); }
+  .led-h { font-size: 13px; font-weight: 700; color: var(--text-2); margin: 18px 0 2px; }
+  .led { list-style: none; margin: 0; padding: 0; }
+  .led li { display: flex; align-items: baseline; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--grid); font-size: 14px; }
+  .led li:last-child { border-bottom: 0; padding-bottom: 2px; }
+  .led .d { flex: none; width: 38px; font-size: 13px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+  .led .n { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .led .n em { font-style: normal; font-size: 12px; color: var(--text-3); margin-left: 6px; white-space: nowrap; }
+  .led .v { flex: none; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .led li.off .n, .led li.off .v { color: var(--text-3); font-weight: 500; }
 
   /* 회비 계좌 */
   .bank { display: flex; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 10px 12px 10px 14px; margin: 12px 0 10px; }
@@ -286,7 +300,7 @@
 
   footer { text-align: center; font-size: 12px; color: var(--text-3); padding: 0 0 30px; }
 
-  @media (max-width: 380px) { .tabs button { font-size: 13px; padding: 9px 4px; } }
+  @media (max-width: 380px) { .tabs { gap: 0; } .tabs button { font-size: 13px; padding: 9px 4px; min-width: 36px; } }
   .bank.bank-top { margin: 0 0 12px; }
   @media (max-width: 350px) { .bank-ico { display: none; } }
   @media (max-width: 420px) {
@@ -324,7 +338,8 @@
     <button data-t="home" class="on">홈</button>
     <button data-t="rec">개인기록</button>
     <button data-t="games">일정·결과</button>
-    <button data-t="members">회원·회비</button>
+    <button data-t="dues">회비</button>
+    <button data-t="members">회원</button>
     <button data-t="rules">회칙</button>
   </div></nav>
 </div>
@@ -366,10 +381,16 @@
     <div id="games"></div>
   </section>
 
+  <section class="panel" id="p-dues" hidden>
+    <div class="bank bank-top" id="bank-dues" hidden></div>
+    <div class="card bal" id="bal" hidden></div>
+    <div class="card" id="ledger"></div>
+    <div class="card"><h2>납부 현황</h2><p class="sub" id="due-sub"></p><ul class="led" id="due-list"></ul></div>
+  </section>
+
   <section class="panel" id="p-members" hidden>
-    <div class="bank bank-top" id="bank-members" hidden></div>
     <div class="card"><h2>운영진</h2><p class="sub" id="staff-sub"></p><div class="staff" id="staff"></div></div>
-    <div class="card"><h2>회원 명부</h2><p class="sub" id="roster-sub"></p><div class="due-sum" id="due-sum" hidden></div><div class="roster" id="roster"></div></div>
+    <div class="card"><h2>회원 명부</h2><p class="sub" id="roster-sub"></p><div class="roster" id="roster"></div></div>
   </section>
 
   <section class="panel" id="p-rules" hidden>
@@ -739,31 +760,7 @@ const VIEW = '<?= view ?>';
     const act = members.filter(m => m.status !== '휴면').slice().sort((a, b) => (Number(a.no) || 999) - (Number(b.no) || 999));
     const rest = members.filter(m => m.status === '휴면');
     $('roster-sub').textContent = `활동 ${act.length}명${rest.length ? ` · 휴면 ${rest.length}명` : ''}`;
-    // 회비 납부 현황: 시트 '회비' 탭(연도·이름·구분·납부). 올해 행이 없으면 가장 최근 연도
-    const duesAll = (DATA.dues || []).filter(d => d.name);
-    const dYears = [...new Set(duesAll.map(d => +d.year).filter(Boolean))];
-    const DY = dYears.includes(thisYear) ? thisYear : dYears.length ? Math.max(...dYears) : thisYear;
-    const dues = {};
-    duesAll.filter(d => +d.year === DY || !d.year).forEach(d => (dues[d.name] = d));
-    const hasDues = Object.values(dues).some(d => d.type);
-    const nowMonth = DY === thisYear ? today.getMonth() + 1 : 0;
-    const done = v => /^(완료|o|y|✓|납부|\d{4}-\d{1,2}-\d{1,2})/i.test(String(v).trim());
-    const dueCell = name => {
-      if (!hasDues) return '';
-      const d = dues[name];
-      if (!d || !d.type) return `<span class="due none"><b>-</b></span>`;
-      if (d.type.indexOf('연') === 0) return `<span class="due${done(d.paid) ? '' : ' none'}"><em>연납</em><b>${done(d.paid) ? '납부 완료' : '미납'}</b></span>`;
-      const mo = Math.max(0, Math.min(12, parseInt(d.paid, 10) || 0));
-      const dots = Array.from({ length: 12 }, (_, i) => `<i class="${i < mo ? 'on' : ''}${i + 1 === nowMonth ? ' now' : ''}"></i>`).join('');
-      return `<span class="due${mo ? '' : ' none'}"><em>월납</em><b>${mo ? mo + '월까지' : '미납'}</b><span class="months" aria-hidden="true">${dots}</span></span>`;
-    };
-    if (hasDues) {
-      const list = Object.values(dues).filter(d => memberSet.has(d.name) && d.type);
-      const yr = list.filter(d => d.type.indexOf('연') === 0), mon = list.filter(d => d.type.indexOf('월') === 0);
-      $('due-sum').hidden = false;
-      $('due-sum').innerHTML = `<span>${DY} 회비</span><span>연납 <b>${yr.length}</b>명 · 완료 <b>${yr.filter(d => done(d.paid)).length}</b></span><span>월납 <b>${mon.length}</b>명</span>`;
-    }
-    $('roster').innerHTML = act.concat(rest).map(m => `<div${m.status === '휴면' ? ' style="opacity:.5"' : ''}><span class="no">${esc(m.no || '-')}</span><b>${esc(m.name)}</b><span class="pos">${esc(m.status === '휴면' ? '휴면' : m.pos)}</span>${dueCell(m.name)}</div>`).join('');
+    $('roster').innerHTML = act.concat(rest).map(m => `<div${m.status === '휴면' ? ' style="opacity:.5"' : ''}><span class="no">${esc(m.no || '-')}</span><b>${esc(m.name)}</b><span class="pos">${esc(m.status === '휴면' ? '휴면' : m.pos)}</span></div>`).join('');
     // 회비 계좌: 시트 설정 탭의 '회비 계좌'(예: 카카오뱅크 3333-…)·'예금주'
     const acct = String(cfg['회비 계좌'] || '').trim();
     if (acct) {
@@ -790,6 +787,48 @@ const VIEW = '<?= view ?>';
       : `<div class="empty">회칙이 아직 등록되지 않았습니다.</div>`;
   }
 
+  // 회비 메뉴. 서버(Code.gs)가 이름 없이 묶어 보낸 값만 씁니다. 값이 없으면 안내 문구.
+  const money = DATA.money || null;
+  const months = (money && money.months) || [];
+  let monIdx = months.length - 1;
+  const won = n => Number(n || 0).toLocaleString('ko-KR');
+  function renderLedger() {
+    const box = $('ledger');
+    if (!months.length) { box.innerHTML = `<h2>입출금 내역</h2><div class="empty">아직 등록된 내역이 없습니다.<br>매월 한 번 통장 내역을 정리해 올립니다.</div>`; return; }
+    const m = months[monIdx], [y, mo] = m.ym.split('-').map(Number), diff = m.inSum - m.outSum;
+    const arrow = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+    const none = t => `<li class="off"><span class="n">${t}</span></li>`;
+    box.innerHTML = `
+      <div class="mon-nav"><h2>${y}년 ${mo}월</h2><div>
+        <button type="button" data-d="-1" aria-label="이전 달" ${monIdx === 0 ? 'disabled' : ''}>${arrow('M15 5l-7 7 7 7')}</button><button type="button" data-d="1" aria-label="다음 달" ${monIdx === months.length - 1 ? 'disabled' : ''}>${arrow('M9 5l7 7-7 7')}</button></div></div>
+      <div class="flow">
+        <div><span>수입</span><b class="plus-amt">${won(m.inSum)}</b></div>
+        <div><span>지출</span><b>${won(m.outSum)}</b></div>
+        <div><span>차액</span><b>${diff > 0 ? '+' : ''}${won(diff)}</b></div>
+      </div>
+      <div class="led-h">수입</div>
+      <ul class="led">${m.ins.map(x => `<li><span class="n">${esc(x.label)}${x.unit === '명' || x.n > 1 ? `<em>${x.n}${x.unit}</em>` : ''}</span><span class="v plus-amt">${won(x.amt)}</span></li>`).join('') || none('수입 없음')}</ul>
+      <div class="led-h">지출</div>
+      <ul class="led">${m.outs.map(x => `<li><span class="d">${+x.date.slice(5, 7)}.${+x.date.slice(8, 10)}</span><span class="n">${esc(x.label)}</span><span class="v">${won(x.amt)}</span></li>`).join('') || none('지출 없음')}</ul>`;
+    box.querySelectorAll('.mon-nav button').forEach(b => b.addEventListener('click', () => { monIdx += +b.dataset.d; renderLedger(); }));
+  }
+  function renderDues() {
+    if (money && money.balance != null) {
+      const [y, mo, dd] = money.asOf.split('-').map(Number);
+      $('bal').hidden = false;
+      $('bal').innerHTML = `<span>통장 잔고</span><b>${won(money.balance)}<small>원</small></b><i>${y}년 ${mo}월 ${dd}일 기준</i>`;
+    }
+    renderLedger();
+    const d = DATA.duesSummary;
+    if (!d) { $('due-list').innerHTML = `<li class="empty" style="justify-content:center">아직 등록된 납부 현황이 없습니다.</li>`; return; }
+    $('due-sub').textContent = `${d.year}년 · 회원 ${d.total}명`;
+    const row = (t, n, off) => `<li class="${off ? 'off' : ''}"><span class="n">${t}</span><span class="v">${n}명</span></li>`;
+    $('due-list').innerHTML = row('연납 완료', d.yearDone, !d.yearDone)
+      + d.months.map(x => row(`월납 ${x.m}월까지 납부`, x.n)).join('')
+      + row('미납', d.unpaid, !d.unpaid)
+      + (d.unset ? row('납부 방식 미정', d.unset, true) : '');
+  }
+
   function renderAll() {
     const key = $('period').value;
     S = compute(key);
@@ -807,6 +846,8 @@ const VIEW = '<?= view ?>';
   };
   $('tbl-more').addEventListener('click', () => { tblAll = !tblAll; renderTable(); });
   $('go-rec').addEventListener('click', () => openTab('rec'));
+  renderDues();
+  if (VIEW === 'dues') openTab('dues');
   $('period').value = defaultPeriod();
   $('period').addEventListener('change', renderAll);
   $('me').addEventListener('change', e => { ME = e.target.value; store.set('gtfc_me', ME); renderAll(); });
