@@ -10,22 +10,23 @@
  *  - 회원: 등번호 | 이름 | 포지션 | 역할 | 상태 | 비고   (상태: 활동 / 휴면 / 탈퇴, 역할: 운영진 직함)
  *  - 회칙: 구분 | 내용                           (한 줄 = 조항 하나, 구분이 같은 줄끼리 묶어서 표시)
  *  - 설정: 항목 | 값
- *  - 회비납부: 연도 | 이름 | 구분 | 납부 | 비고   (구분: 연납/월납, 납부: 연납은 '완료', 월납은 마지막으로 낸 달 숫자 예: 3)
+ *  - 회비: 연도 | 이름 | 구분 | 납부 | 비고   (구분: 연납/월납, 납부: 연납은 '완료', 월납은 마지막으로 낸 달 숫자 예: 3)
  *  - 입출금: 날짜 | 구분 | 항목 | 금액 | 잔액 | 이름(비공개) | 비고(비공개)   (통장 거래 1건 = 1행, 날짜순)
  *      구분: 이월(시작 잔액만 적는 줄) / 입금 / 출금
  *
- * 회비 개인정보: 웹페이지는 링크만 있으면 누구나 볼 수 있으므로, 회비납부·입출금 탭은 원본을 보내지 않고
- * 서버에서 인원수·합계로 바꾼 값만 보냅니다(duesSummary_, money_). 이름·개인별 납부 상태·비고는 나가지 않습니다.
+ * 회비 개인정보: 웹페이지는 링크만 있으면 누구나 볼 수 있으므로 시트 원본을 그대로 보내지 않습니다.
+ *  - 회비: 회원 카드에 필요한 납부 상태(연납 완료 여부, 월납 마지막 달)만 보냄(dues_). 비고는 보내지 않음
+ *  - 입출금: 이름·비고 없이 인원수·합계로 묶어 보냄(money_)
  *
  * 화면 디자인: 드라이브 폴더(VIEW_FOLDER_ID)의 최신 'gtfc-view.html' 파일을 씁니다.
  * Claude가 그 폴더에 새 파일만 올리면 재배포 없이 디자인이 바뀝니다(최대 1분 뒤 반영).
  * 파일을 못 읽거나 오류가 나면 이 프로젝트의 Index 파일을 씁니다.
- * 웹페이지 주소 뒤에 ?view=card 를 붙이면 카톡 공유용 대시보드 한 장만, ?view=dues 를 붙이면 회비 메뉴가 바로 열립니다.
+ * 웹페이지 주소 뒤에 ?view=card 를 붙이면 카톡 공유용 대시보드 한 장만, ?view=dues 를 붙이면 회원·회비 메뉴가 바로 열립니다.
  * 회원 탭에 없는 이름(예: 홍길동(용병1))은 용병으로 보고 순위에서 뺍니다.
  */
 
 const TZ = 'Asia/Seoul';
-const TAB = { MATCH: '경기', REC: '기록', MEM: '회원', RULE: '회칙', CFG: '설정', DUES: '회비납부', BANK: '입출금' };
+const TAB = { MATCH: '경기', REC: '기록', MEM: '회원', RULE: '회칙', CFG: '설정', DUES: '회비', BANK: '입출금' };
 const VIEW_FOLDER_ID = '1uRBiAJcviO_N1L4-i5TW1D0jUmOWC279';
 const VIEW_FILE = 'gtfc-view.html';
 
@@ -85,40 +86,25 @@ function loadData_() {
     rules: readTable_(ss, TAB.RULE).map(function (r) {
       return { sec: r['구분'], text: r['내용'] };
     }).filter(function (r) { return r.text; }),
-    duesSummary: duesSummary_(dueRows, memRows),
+    dues: dues_(dueRows, memRows),
     money: money_(readTable_(ss, TAB.BANK), memRows.concat(dueRows).map(function (r) { return r['이름']; }), config['통장 기준일']),
     updated: Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm')
   };
 }
 
-// 납부 현황을 이름 없이 인원수로만. 올해 행이 없으면 가장 최근 연도. 한 사람은 한 칸에만 셉니다.
-// { year, total, yearDone, months: [{ m: 3, n: 5 }, …], unpaid, unset }
-function duesSummary_(rows, memRows) {
+// 회원 카드에 표시할 납부 상태만. 칸에 적힌 문장은 보내지 않고 '완료' 또는 달 숫자로 바꿔 보냅니다.
+// 탈퇴 회원은 제외. [{ year, name, type: '연납'|'월납'|'', paid: '완료'|'3'|'' }]
+function dues_(rows, memRows) {
   const active = {};
   memRows.forEach(function (r) { if (r['이름'] && r['상태'] !== '탈퇴') active[r['이름']] = true; });
-  const list = rows.filter(function (r) { return Number(r['연도']) && active[r['이름']]; });
-  if (!list.some(function (r) { return r['구분']; })) return null;
-  const years = list.map(function (r) { return Number(r['연도']); });
-  const now = Number(Utilities.formatDate(new Date(), TZ, 'yyyy'));
-  const year = years.indexOf(now) >= 0 ? now : Math.max.apply(null, years);
-
-  const people = {};
-  list.forEach(function (r) { if (Number(r['연도']) === year) people[r['이름']] = r; });
-  const out = { year: year, total: 0, yearDone: 0, months: [], unpaid: 0, unset: 0 };
-  const byMonth = {};
-  Object.keys(people).forEach(function (name) {
-    const type = people[name]['구분'], paid = people[name]['납부'];
-    out.total++;
-    if (type.indexOf('연') === 0) {
-      if (/^(납부|완료|o|y|✓|\d{4}-\d{1,2}-\d{1,2})/i.test(paid)) out.yearDone++; else out.unpaid++;
-    } else if (type.indexOf('월') === 0) {
-      const m = Math.min(12, parseInt(paid, 10) || 0);
-      if (m > 0) byMonth[m] = (byMonth[m] || 0) + 1; else out.unpaid++;
-    } else out.unset++;
+  return rows.filter(function (r) { return active[r['이름']]; }).map(function (r) {
+    const kind = String(r['구분'] || ''), v = String(r['납부'] || '');
+    const type = kind.indexOf('연') === 0 ? '연납' : kind.indexOf('월') === 0 ? '월납' : '';
+    let paid = '';
+    if (type === '연납' && /^(납부|완료|o|y|✓|\d{4}-\d{1,2}-\d{1,2})/i.test(v) && !/전|예정|대기/.test(v)) paid = '완료';
+    if (type === '월납') paid = String(Math.min(12, parseInt(v, 10) || 0) || '');
+    return { year: r['연도'], name: r['이름'], type: type, paid: paid };
   });
-  out.months = Object.keys(byMonth).map(Number).sort(function (a, b) { return b - a; })
-    .map(function (m) { return { m: m, n: byMonth[m] }; });
-  return out;
 }
 
 // 통장 내역을 이름 없이 월별로. 입금은 항목별로 묶어 인원·합계만, 출금은 건별로 보냅니다.
