@@ -7,7 +7,8 @@
  * 시트 탭
  *  - 경기: 날짜 | 시간 | 장소 | 상대 | 득점 | 실점 | 세부스코어 | 비고
  *  - 기록: 날짜 | 이름 | 출석 | 골 | 어시 | 비고   (경기 1건당 참석자 1명 = 1행)
- *  - 회원: 등번호 | 이름 | 포지션 | 역할 | 상태 | 비고   (상태: 활동 / 휴면 / 탈퇴, 역할: 운영진 직함)
+ *  - 회원: 등번호 | 이름 | 포지션 | 역할 | 상태 | 비고 | 출생연도 | 빠른   (상태: 활동 / 휴면 / 탈퇴, 역할: 운영진 직함)
+ *      출생연도: 연도만(예: 1988), 빠른: 빠른 년생이면 O. 날짜를 적어도 웹에는 연도만 보냄
  *  - 회칙: 구분 | 내용                           (한 줄 = 조항 하나, 구분이 같은 줄끼리 묶어서 표시)
  *  - 설정: 항목 | 값
  *  - 회비: 연도 | 이름 | 구분 | 납부 | 비고   (구분: 연납/월납, 납부: 연납은 '완료', 월납은 마지막으로 낸 달 숫자 예: 3)
@@ -68,7 +69,7 @@ function loadData_() {
   return {
     config: config,
     members: memRows.map(function (r) {
-      return { no: r['등번호'], name: r['이름'], pos: r['포지션'] || '', role: r['역할'] || '', status: r['상태'] || '활동' };
+      return { no: r['등번호'], name: r['이름'], pos: r['포지션'] || '', role: r['역할'] || '', status: r['상태'] || '활동', born: birthYear_(r['출생연도']), early: isEarly_(r) };
     }).filter(function (m) { return m.name; }),
     matches: readTable_(ss, TAB.MATCH).map(function (r) {
       return {
@@ -90,6 +91,20 @@ function loadData_() {
     money: money_(readTable_(ss, TAB.BANK), memRows.concat(dueRows).map(function (r) { return r['이름']; }), config['통장 기준일']),
     updated: Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm')
   };
+}
+
+// 출생연도 칸에서 연도 네 자리만("1988", "88", "빠른 88", "1988-02-03" 모두 1988). 없으면 빈 문자열
+function birthYear_(s) {
+  const t = String(s || '');
+  const full = t.match(/(19|20)\d{2}/);
+  if (full) return full[0];
+  const two = t.match(/^\D*(\d{2})(?!\d)/);
+  return two ? (Number(two[1]) >= 30 ? '19' : '20') + two[1] : '';
+}
+
+// 빠른 년생: '빠른' 칸이 O(또는 빠른·예·Y)이거나 출생연도 칸에 '빠른'이라고 적은 경우
+function isEarly_(r) {
+  return /^(o|ㅇ|○|빠른|예|y|✓|true|1$)/i.test(String(r['빠른'] || '')) || /빠른/.test(String(r['출생연도'] || ''));
 }
 
 // 회원 카드에 표시할 납부 상태만. 칸에 적힌 문장은 보내지 않고 '완료' 또는 달 숫자로 바꿔 보냅니다.
@@ -218,7 +233,7 @@ function setup() {
   const defs = [
     [TAB.MATCH, ['날짜', '시간', '장소', '상대', '득점', '실점', '세부스코어', '비고']],
     [TAB.REC, ['날짜', '이름', '출석', '골', '어시', '비고']],
-    [TAB.MEM, ['등번호', '이름', '포지션', '역할', '상태', '비고']],
+    [TAB.MEM, ['등번호', '이름', '포지션', '역할', '상태', '비고', '출생연도', '빠른']],
     [TAB.RULE, ['구분', '내용']],
     [TAB.CFG, ['항목', '값']],
     [TAB.DUES, ['연도', '이름', '구분', '납부', '비고']],
