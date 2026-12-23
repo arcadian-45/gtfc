@@ -247,10 +247,7 @@
   .roster .no { display: block; font-size: 20px; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; line-height: 1.2; }
   .roster b { font-size: 14px; font-weight: 600; }
   .roster span.pos { flex: 0 0 auto; display: block; font-size: 11px; color: var(--text-3); min-height: 15px; }
-  .roster .born { flex: 1 0 auto; display: flex; align-items: flex-start; justify-content: center; gap: 4px; font-size: 11.5px; color: var(--text-2); white-space: nowrap; line-height: 16px; min-height: 16px; font-variant-numeric: tabular-nums; }
-  /* 빠른 년생: 달리는 운동화 + FAST */
-  .fast { display: inline-flex; align-items: center; gap: 2px; height: 15px; padding: 0 5px 0 3px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 8.5px; font-weight: 800; font-style: italic; letter-spacing: .02em; }
-  .fast svg { width: 15px; height: 11px; flex: none; }
+  .roster .born { flex: 1 0 auto; display: flex; align-items: flex-start; justify-content: center; font-size: 11.5px; color: var(--text-2); white-space: nowrap; line-height: 16px; min-height: 16px; font-variant-numeric: tabular-nums; }
   .roster .due { display: block; margin-top: 7px; padding-top: 7px; border-top: 1px solid var(--line); font-size: 11px; color: var(--text-2); line-height: 1.35; }
   .roster .due em { font-style: normal; font-size: 10px; font-weight: 700; color: var(--text-3); margin-right: 4px; }
   .roster .due b { font-size: 11.5px; font-weight: 700; color: var(--text); }
@@ -794,10 +791,9 @@ const VIEW = '<?= view ?>';
       $('due-sum').hidden = false;
       $('due-sum').innerHTML = `<span>${DY} 회비</span><span>연납 <b>${yr.length}</b>명 · 완료 <b>${yr.filter(d => done(d.paid)).length}</b></span><span>월납 <b>${mon.length}</b>명</span>`;
     }
-    // 출생연도('88년생')와 빠른 년생 표시. 시트에 출생연도가 하나도 없으면 줄 자체를 만들지 않음
+    // 출생연도('88년생'). 시트에 출생연도가 하나도 없으면 줄 자체를 만들지 않음
     const hasBorn = members.some(m => m.born);
-    const FAST = '<span class="fast" role="img" aria-label="빠른 년생" title="빠른 년생"><svg viewBox="0 0 30 22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 6h6M3.5 11h4M1.5 16h6"/><path fill="currentColor" d="M12 4.5c1.6 1.3 3.3 1.3 4.8 0l4.4 5.2c1.2 1.3 2.9 1.7 4.6 2 1.9.4 2.7 1.7 2.7 3.4v2.4H12z"/></svg>FAST</span>';
-    const bornLine = m => hasBorn ? `<span class="born">${m.born ? esc(String(m.born).slice(-2)) + '년생' + (m.early ? FAST : '') : ''}</span>` : '';
+    const bornLine = m => hasBorn ? `<span class="born">${m.born ? esc(String(m.born).slice(-2)) + '년생' : ''}</span>` : '';
     const posLine = m => { const t = m.status === '휴면' ? '휴면' : m.pos; return t || !hasBorn ? `<span class="pos">${esc(t)}</span>` : ''; };
     $('roster').innerHTML = act.concat(rest).map(m => `<div${m.status === '휴면' ? ' style="opacity:.5"' : ''}><span class="no">${esc(m.no || '-')}</span><b>${esc(m.name)}</b>${bornLine(m)}${posLine(m)}${dueCell(m.name)}</div>`).join('');
     // 회비 계좌: 시트 설정 탭의 '회비 계좌'(예: 카카오뱅크 3333-…)·'예금주'
